@@ -212,3 +212,25 @@ ON pagamento(data_pagamento);
 
 CREATE INDEX IF NOT EXISTS idx_observacao_aluno
 ON observacao_aluno(aluno_id, criado_em);
+
+CREATE TABLE IF NOT EXISTS usuario (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    login TEXT NOT NULL UNIQUE,
+    senha_hash TEXT NOT NULL,
+    perfil TEXT NOT NULL
+        CHECK (
+            perfil IN (
+                'recepcao',
+                'gerente',
+                'proprietario'
+            )
+        ),
+    ativo INTEGER NOT NULL DEFAULT 1
+        CHECK (ativo IN (0, 1)),
+    criado_em TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS
+idx_usuario_login
+ON usuario(login);

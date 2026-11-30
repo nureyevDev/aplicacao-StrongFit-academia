@@ -1,3 +1,6 @@
+from strongfit import repositorio_usuarios
+from strongfit.servicos_usuarios import gerar_hash_senha
+
 import sqlite3
 from pathlib import Path
 
@@ -63,3 +66,23 @@ def cadastrar_dados_iniciais(conexao):
         """,
         planos,
     )
+    
+    usuario = (
+        repositorio_usuarios
+        .buscar_usuario_por_login(
+            conexao,
+            "admin",
+        )
+    )
+
+    if usuario is None:
+        repositorio_usuarios.inserir_usuario(
+            conexao,
+            "Administrador StrongFit",
+            "admin",
+            gerar_hash_senha(
+                "StrongFit@2026"
+            ),
+            "proprietario",
+            True,
+        )

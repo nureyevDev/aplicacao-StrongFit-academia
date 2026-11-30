@@ -2,9 +2,19 @@ import sys
 
 from PySide6.QtWidgets import QApplication
 
-from strongfit.db import (conectar, preparar_banco,)
-from strongfit.ui.janela_principal import ( JanelaPrincipal,)
-from strongfit.servicos_inadimplencia import (atualizar_inadimplencia,)
+from strongfit.db import (
+    conectar,
+    preparar_banco,
+)
+from strongfit.servicos_inadimplencia import (
+    atualizar_inadimplencia,
+)
+from strongfit.ui.janela_login import (
+    JanelaLogin,
+)
+from strongfit.ui.janela_principal import (
+    JanelaPrincipal,
+)
 
 
 def main():
@@ -13,12 +23,27 @@ def main():
 
     conexao = conectar()
     preparar_banco(conexao)
-    
     atualizar_inadimplencia(conexao)
-    
-    janela = JanelaPrincipal(conexao)
-    janela.show()
-    
+
+    login = JanelaLogin(conexao)
+    janela_principal = None
+
+    def abrir_sistema(usuario):
+        nonlocal janela_principal
+
+        janela_principal = JanelaPrincipal(
+            conexao,
+            usuario,
+        )
+
+        janela_principal.show()
+        login.close()
+
+    login.login_realizado.connect(
+        abrir_sistema
+    )
+
+    login.show()
 
     codigo = app.exec()
 

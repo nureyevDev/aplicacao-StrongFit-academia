@@ -20,13 +20,15 @@ from strongfit.ui.pagina_congelamentos import PaginaCongelamentos
 from strongfit.ui.pagina_relatorios import PaginaRelatorios
 
 class JanelaPrincipal(QMainWindow):
-    def __init__(self, conexao):
+    def __init__(self, conexao, usuario,):
         super().__init__()
 
         self.conexao = conexao
+        self.usuario = usuario
 
         self.setWindowTitle(
-            "StrongFit Academia"
+            f"StrongFit Academia | "
+            f"{self.usuario['nome']}"
         )
         self.resize(1280, 760)
         self.setMinimumSize(1050, 650)
@@ -148,17 +150,84 @@ class JanelaPrincipal(QMainWindow):
         self.botoes_menu = []
 
         itens = [
-            ("Visão geral", 0),
-            ("Alunos", 1),
-            ("Planos", 2),
-            ("Matrículas", 3),
-            ("Pagamentos", 4),
-            ("Congelamentos", 5),
-            ("Relatórios", 6),
+            (
+                "Visão geral",
+                0,
+                {
+                    "recepcao",
+                    "gerente",
+                    "proprietario",
+                },
+            ),
+            (
+                "Alunos",
+                1,
+                {
+                    "recepcao",
+                    "gerente",
+                    "proprietario",
+                },
+            ),
+            (
+                "Planos",
+                2,
+                {
+                    "gerente",
+                    "proprietario",
+                },
+            ),
+            (
+                "Matrículas",
+                3,
+                {
+                    "recepcao",
+                    "gerente",
+                    "proprietario",
+                },
+            ),
+            (
+                "Pagamentos",
+                4,
+                {
+                    "recepcao",
+                    "gerente",
+                    "proprietario",
+                },
+            ),
+            (
+                "Congelamentos",
+                5,
+                {
+                    "gerente",
+                    "proprietario",
+                },
+            ),
+            (
+                "Relatórios",
+                6,
+                {
+                    "gerente",
+                    "proprietario",
+                },
+            ),
         ]
 
-        for texto, indice in itens:
+        for texto, indice, perfis in itens:
             botao = QPushButton(texto)
+            permitido = (
+                self.usuario["perfil"]
+                in perfis
+            )
+
+            botao.setEnabled(
+                permitido
+            )
+
+            if not permitido:
+                botao.setToolTip(
+                    "Seu perfil não possui "
+                    "permissão para este módulo."
+                )
             botao.setCheckable(True)
             botao.setProperty("menu", True)
 
@@ -175,6 +244,34 @@ class JanelaPrincipal(QMainWindow):
             layout.addWidget(botao)
 
         self.botoes_menu[0].setChecked(True)
+        
+        usuario = QLabel(
+            (
+                f"{self.usuario['nome']}\n"
+                f"{self.usuario['perfil'].title()}"
+            )
+        )
+        usuario.setObjectName(
+            "usuarioLogado"
+        )
+        usuario.setWordWrap(True)
+
+        self.botao_sair = QPushButton(
+            "Sair"
+        )
+        self.botao_sair.setObjectName(
+            "botaoSair"
+        )
+
+        self.botao_sair.clicked.connect(
+            self.close
+        )
+
+        layout.addStretch()
+        layout.addWidget(usuario)
+        layout.addWidget(
+            self.botao_sair
+        )
 
         layout.addStretch()
 
@@ -565,8 +662,30 @@ class JanelaPrincipal(QMainWindow):
                 color: #647269;
                 font-size: 10pt;
             }
+            
+            QLabel#usuarioLogado {
+                background-color: #294a35;
+                color: #ffffff;
+                border-radius: 7px;
+                padding: 10px;
+            }
+
+            QPushButton#botaoSair {
+                background-color: #a6403a;
+                color: #ffffff;
+                border: 1px solid #85332e;
+            }
+
+            QPushButton#botaoSair:hover {
+                background-color: #bd514a;
+            }
+
+            QPushButton[menu="true"]:disabled {
+                color: #6f8274;
+                background-color: transparent;
+            }
             """
             )
-                    
+                                
 
-                    
+                                
