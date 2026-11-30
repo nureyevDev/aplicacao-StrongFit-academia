@@ -18,6 +18,7 @@ from strongfit.ui.pagina_matriculas import PaginaMatriculas
 from strongfit.ui.pagina_pagamentos import PaginaPagamentos
 from strongfit.ui.pagina_congelamentos import PaginaCongelamentos
 from strongfit.ui.pagina_relatorios import PaginaRelatorios
+from strongfit.ui.pagina_usuarios import PaginaUsuarios
 
 class JanelaPrincipal(QMainWindow):
     def __init__(self, conexao, usuario,):
@@ -81,6 +82,12 @@ class JanelaPrincipal(QMainWindow):
         self.pagina_relatorios = PaginaRelatorios(
             self.conexao
         )
+        
+        
+        self.pagina_usuarios = PaginaUsuarios(
+            self.conexao,
+            self.usuario,
+        )
 
         self.paginas.addWidget(
             self.pagina_inicio
@@ -108,6 +115,10 @@ class JanelaPrincipal(QMainWindow):
 
         self.paginas.addWidget(
             self.pagina_relatorios
+        )
+        
+        self.paginas.addWidget(
+            self.pagina_usuarios
         )
         
         layout_principal.addWidget(
@@ -210,6 +221,15 @@ class JanelaPrincipal(QMainWindow):
                     "proprietario",
                 },
             ),
+           
+            (
+                "Usuários",
+                7,
+                {
+                    "proprietario",
+                },
+            ),
+            
         ]
 
         for texto, indice, perfis in itens:
@@ -324,6 +344,9 @@ class JanelaPrincipal(QMainWindow):
             
             elif indice == 6:
                 self.pagina_relatorios.atualizar_aba_atual()
+                
+            elif indice == 7:
+                self.pagina_usuarios.atualizar_tabela()
                 
                 
         self.paginas.setCurrentIndex(indice)
@@ -538,7 +561,7 @@ class JanelaPrincipal(QMainWindow):
                 color: #294a35;
                 border: 1px solid #b7cbbb;
                 padding: 9px 16px;
-                min-width: 150px;
+                min-width: 130px;
             }
 
             QTabBar::tab:selected {
@@ -683,6 +706,12 @@ class JanelaPrincipal(QMainWindow):
             QPushButton[menu="true"]:disabled {
                 color: #6f8274;
                 background-color: transparent;
+            }
+            
+            QLabel#textoAuxiliar {
+                color: #647269;
+                font-size: 9pt;
+                padding: 6px;
             }
             """
             )

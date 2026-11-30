@@ -138,3 +138,46 @@ def atualizar_usuario(
             usuario_id,
         ),
     )
+    
+def contar_usuarios_ativos_por_perfil(
+    conexao,
+    perfil,
+):
+    linha = conexao.execute(
+        """
+        SELECT COUNT(*) AS quantidade
+        FROM usuario
+        WHERE perfil = ?
+          AND ativo = 1
+        """,
+        (perfil,),
+    ).fetchone()
+
+    return linha["quantidade"]
+
+
+def contar_usuarios_ativos(
+    conexao,
+):
+    linha = conexao.execute(
+        """
+        SELECT COUNT(*) AS quantidade
+        FROM usuario
+        WHERE ativo = 1
+        """
+    ).fetchone()
+
+    return linha["quantidade"]
+
+
+def excluir_usuario(
+    conexao,
+    usuario_id,
+):
+    conexao.execute(
+        """
+        DELETE FROM usuario
+        WHERE id = ?
+        """,
+        (usuario_id,),
+    )

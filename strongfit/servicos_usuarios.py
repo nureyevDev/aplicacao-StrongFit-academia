@@ -217,3 +217,152 @@ def usuario_pode(
         and usuario.get("perfil")
         in perfis_permitidos
     )
+    
+def editar_usuario(
+    conexao,
+    usuario_id,
+    nome,
+    perfil,
+    ativo,
+    usuario_logado,
+):
+    usuario = repo.obter_usuario(
+        conexao,
+        usuario_id,
+    )
+
+    if usuario is None:
+        raise RegraNegocioErro(
+            "O usuário selecionado não existe."
+        )
+
+    nome = normalizar_texto(nome)
+
+    if not nome:
+        raise RegraNegocioErro(
+            "Informe o nome do usuário."
+        )
+
+    if perfil not in PERFIS:
+        raise RegraNegocioErro(
+            "Selecione um perfil válido."
+        )
+
+    proprio_usuario = (
+        usuario_logado is not None
+        and usuario_id
+        == usuario_logado["id"]
+    )
+
+    if proprio_usuario and not ativo:
+        raise RegraNegocioErro(
+            "Você não pode desativar a própria conta."
+        )
+
+    if (
+        proprio_usuario
+        and perfil != "proprietario"
+    ):
+        raise RegraNegocioErro(
+            "Você não pode retirar o próprio "
+            "perfil de proprietário."
+        )
+
+    if (
+        usuario["perfil"] == "proprietario"
+        and usuario["ativo"]
+        and (
+            perfil != "proprietario"
+            or not ativo
+        )
+    ):
+        total_proprietarios = (
+            repo.contar_usuarios_ativos_por_perfil(
+                conexao,
+                "proprietario",
+            )
+        )
+
+        if total_proprietarios <= 1:
+            raise RegraNegocioErro(
+                "O sistema precisa manter pelo menos "
+                "um proprietário ativo."
+            )
+
+    with conexao:
+        repo.atualizar_usuario(
+            conexao,
+            usuario_id,
+            nome,
+            perfil,
+            ativo,
+        )
+
+
+def redefinir_senha(
+    conexao,
+    usuario_id,
+    nova_senha,
+    confirmacao,
+):
+    usuario = repo.obter_usuario(
+        conexao,
+        usuario_id,
+    )
+
+    if usuario is None:
+        raise RegraNegocioErro(
+            "O usuário selecionado não existe."
+        )
+
+    if nova_senha != confirmacao:
+        raise RegraNegocioErro(
+            "A confirmação da senha não confere."
+        )
+
+    nova_senha_hash = gerar_hash_senha(
+        nova_senha
+    )
+
+    with conexao:
+        repo.atualizar_senha(
+            conexao,
+            usuario_id,
+            nova_senha_hash,
+        )
+
+
+def alterar_propria_senha(
+    conexao,
+    usuario_id,
+    senha_atual,
+    nova_senha,
+    confirmacao,
+):
+    usuario = repo.buscar_usuario_por_login(
+        conexao,
+        repo.obter_usuario(
+            conexao,
+            usuario_id,
+        )["login"],
+    )
+
+    if usuario is None:
+        raise RegraNegocioErro(
+            "O usuário não existe."
+        )
+
+    if not verificar_senha(
+        senha_atual,
+        usuario["senha_hash"],
+    ):
+        raise RegraNegocioErro(
+            "A senha atual está incorreta."
+        )
+
+    redefinir_senha(
+        conexao,
+        usuario_id,
+        nova_senha,
+        confirmacao,
+    )
