@@ -339,12 +339,19 @@ def alterar_propria_senha(
     nova_senha,
     confirmacao,
 ):
+    usuario_resumido = repo.obter_usuario(
+        conexao,
+        usuario_id,
+    )
+
+    if usuario_resumido is None:
+        raise RegraNegocioErro(
+            "O usuário não existe."
+        )
+
     usuario = repo.buscar_usuario_por_login(
         conexao,
-        repo.obter_usuario(
-            conexao,
-            usuario_id,
-        )["login"],
+        usuario_resumido["login"],
     )
 
     if usuario is None:
@@ -360,9 +367,24 @@ def alterar_propria_senha(
             "A senha atual está incorreta."
         )
 
-    redefinir_senha(
-        conexao,
-        usuario_id,
-        nova_senha,
-        confirmacao,
+    if nova_senha != confirmacao:
+        raise RegraNegocioErro(
+            "A confirmação da nova senha não confere."
+        )
+
+    if senha_atual == nova_senha:
+        raise RegraNegocioErro(
+            "A nova senha deve ser diferente "
+            "da senha atual."
+        )
+
+    nova_senha_hash = gerar_hash_senha(
+        nova_senha
     )
+
+    with conexao:
+        repo.atualizar_senha(
+            conexao,
+            usuario_id,
+            nova_senha_hash,
+        )

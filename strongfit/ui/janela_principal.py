@@ -1,10 +1,11 @@
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QButtonGroup,
     QFrame,
     QHBoxLayout,
     QLabel,
     QMainWindow,
+    QMessageBox,
     QPushButton,
     QStackedWidget,
     QVBoxLayout,
@@ -19,8 +20,10 @@ from strongfit.ui.pagina_pagamentos import PaginaPagamentos
 from strongfit.ui.pagina_congelamentos import PaginaCongelamentos
 from strongfit.ui.pagina_relatorios import PaginaRelatorios
 from strongfit.ui.pagina_usuarios import PaginaUsuarios
+from strongfit.ui.janela_alterar_senha import JanelaAlterarSenha
 
 class JanelaPrincipal(QMainWindow):
+    logout_solicitado = Signal()
     def __init__(self, conexao, usuario,):
         super().__init__()
 
@@ -268,7 +271,7 @@ class JanelaPrincipal(QMainWindow):
         usuario = QLabel(
             (
                 f"{self.usuario['nome']}\n"
-                f"{self.usuario['perfil'].title()}"
+                f"{self.nome_perfil()}"
             )
         )
         usuario.setObjectName(
@@ -276,19 +279,31 @@ class JanelaPrincipal(QMainWindow):
         )
         usuario.setWordWrap(True)
 
+        self.botao_minha_senha = QPushButton(
+            "Alterar minha senha"
+        )
+        self.botao_minha_senha.setObjectName(
+            "botaoMinhaSenha"
+        )
+        self.botao_minha_senha.clicked.connect(
+            self.abrir_alteracao_senha
+        )
+
         self.botao_sair = QPushButton(
             "Sair"
         )
         self.botao_sair.setObjectName(
             "botaoSair"
         )
-
         self.botao_sair.clicked.connect(
-            self.close
+            self.solicitar_logout
         )
 
         layout.addStretch()
         layout.addWidget(usuario)
+        layout.addWidget(
+            self.botao_minha_senha
+        )
         layout.addWidget(
             self.botao_sair
         )
@@ -359,6 +374,60 @@ class JanelaPrincipal(QMainWindow):
 
         elif indice == 2:
             self.pagina_planos.atualizar_tabela()
+            
+    def nome_perfil(self):
+        nomes = {
+            "recepcao": "Recepção",
+            "gerente": "Gerente",
+            "proprietario": "Proprietário",
+        }
+
+        return nomes.get(
+            self.usuario["perfil"],
+            self.usuario["perfil"].title(),
+        )
+
+    def abrir_alteracao_senha(self):
+        janela = JanelaAlterarSenha(
+            self.conexao,
+            self.usuario,
+            self,
+        )
+
+        janela.senha_alterada.connect(
+            self.logout_apos_troca_senha
+        )
+        
+
+        janela.exec()
+
+    def solicitar_logout(self):
+        resposta = QMessageBox.question(
+            self,
+            "Encerrar sessão",
+            (
+                "Deseja sair da conta atual "
+                "e voltar para a tela de login?"
+            ),
+            (
+                QMessageBox.StandardButton.Yes
+                | QMessageBox.StandardButton.No
+            ),
+            QMessageBox.StandardButton.No,
+        )
+
+        if (
+            resposta
+            != QMessageBox.StandardButton.Yes
+        ):
+            return
+
+        self.logout_solicitado.emit()
+        self.close()
+        
+    def logout_apos_troca_senha(self):
+        self.logout_solicitado.emit()
+        self.close()
 
     def aplicar_estilo(self):
         self.setStyleSheet(
@@ -712,6 +781,16 @@ class JanelaPrincipal(QMainWindow):
                 color: #647269;
                 font-size: 9pt;
                 padding: 6px;
+            }
+            
+            QPushButton#botaoMinhaSenha {
+                background-color: #294a35;
+                color: #ffffff;
+                border: 1px solid #527d60;
+            }
+
+            QPushButton#botaoMinhaSenha:hover {
+                background-color: #365f44;
             }
             """
             )

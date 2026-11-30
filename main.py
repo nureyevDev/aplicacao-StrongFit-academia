@@ -25,25 +25,50 @@ def main():
     preparar_banco(conexao)
     atualizar_inadimplencia(conexao)
 
-    login = JanelaLogin(conexao)
-    janela_principal = None
+    estado = {
+        "login": None,
+        "principal": None,
+    }
+
+    def abrir_login():
+        if estado["principal"] is not None:
+            estado["principal"].deleteLater()
+            estado["principal"] = None
+
+        login = JanelaLogin(conexao)
+
+        estado["login"] = login
+
+        login.login_realizado.connect(
+            abrir_sistema
+        )
+
+        login.show()
+        login.raise_()
+        login.activateWindow()
 
     def abrir_sistema(usuario):
-        nonlocal janela_principal
+        if estado["login"] is not None:
+            estado["login"].close()
+            estado["login"].deleteLater()
+            estado["login"] = None
 
-        janela_principal = JanelaPrincipal(
+        principal = JanelaPrincipal(
             conexao,
             usuario,
         )
 
-        janela_principal.show()
-        login.close()
+        estado["principal"] = principal
 
-    login.login_realizado.connect(
-        abrir_sistema
-    )
+        principal.logout_solicitado.connect(
+            abrir_login
+        )
 
-    login.show()
+        principal.show()
+        principal.raise_()
+        principal.activateWindow()
+
+    abrir_login()
 
     codigo = app.exec()
 
