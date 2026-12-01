@@ -26,8 +26,8 @@ class JanelaLogin(QWidget):
             "StrongFit | Acesso"
         )
         self.setFixedSize(
-            440,
-            500,
+            560,
+            670,
         )
 
         self.montar_interface()
@@ -36,17 +36,15 @@ class JanelaLogin(QWidget):
     def montar_interface(self):
         layout_principal = QVBoxLayout(self)
         layout_principal.setContentsMargins(
-            44,
-            38,
-            44,
-            38,
+            55,
+            42,
+            55,
+            42,
         )
-        layout_principal.setSpacing(12)
+        layout_principal.setSpacing(14)
 
         titulo = QLabel("StrongFit")
-        titulo.setObjectName(
-            "tituloLogin"
-        )
+        titulo.setObjectName("tituloLogin")
         titulo.setAlignment(
             Qt.AlignmentFlag.AlignCenter
         )
@@ -70,28 +68,27 @@ class JanelaLogin(QWidget):
             formulario
         )
         layout_formulario.setContentsMargins(
-            24,
-            24,
-            24,
-            24,
+            30,
+            26,
+            30,
+            26,
         )
-        layout_formulario.setSpacing(10)
+        layout_formulario.setSpacing(8)
 
-        layout_formulario.addWidget(
-            QLabel("Login")
+        rotulo_login = QLabel("Login")
+        rotulo_login.setObjectName(
+            "rotuloCampo"
         )
 
         self.campo_login = QLineEdit()
         self.campo_login.setPlaceholderText(
             "Digite seu login"
         )
+        self.campo_login.setMinimumHeight(48)
 
-        layout_formulario.addWidget(
-            self.campo_login
-        )
-
-        layout_formulario.addWidget(
-            QLabel("Senha")
+        rotulo_senha = QLabel("Senha")
+        rotulo_senha.setObjectName(
+            "rotuloCampo"
         )
 
         self.campo_senha = QLineEdit()
@@ -101,10 +98,7 @@ class JanelaLogin(QWidget):
         self.campo_senha.setEchoMode(
             QLineEdit.EchoMode.Password
         )
-
-        layout_formulario.addWidget(
-            self.campo_senha
-        )
+        self.campo_senha.setMinimumHeight(48)
 
         self.check_mostrar_senha = QCheckBox(
             "Mostrar senha"
@@ -114,10 +108,6 @@ class JanelaLogin(QWidget):
             self.alternar_senha
         )
 
-        layout_formulario.addWidget(
-            self.check_mostrar_senha
-        )
-
         self.botao_entrar = QPushButton(
             "Entrar"
         )
@@ -125,7 +115,7 @@ class JanelaLogin(QWidget):
             "botaoEntrar"
         )
         self.botao_entrar.setMinimumHeight(
-            42
+            50
         )
 
         self.botao_entrar.clicked.connect(
@@ -135,9 +125,34 @@ class JanelaLogin(QWidget):
         self.campo_senha.returnPressed.connect(
             self.entrar
         )
+
         self.campo_login.returnPressed.connect(
             self.campo_senha.setFocus
         )
+
+        layout_formulario.addWidget(
+            rotulo_login
+        )
+        layout_formulario.addWidget(
+            self.campo_login
+        )
+
+        layout_formulario.addSpacing(8)
+
+        layout_formulario.addWidget(
+            rotulo_senha
+        )
+        layout_formulario.addWidget(
+            self.campo_senha
+        )
+
+        layout_formulario.addSpacing(6)
+
+        layout_formulario.addWidget(
+            self.check_mostrar_senha
+        )
+
+        layout_formulario.addSpacing(8)
 
         layout_formulario.addWidget(
             self.botao_entrar
@@ -153,10 +168,11 @@ class JanelaLogin(QWidget):
         self.mensagem.setAlignment(
             Qt.AlignmentFlag.AlignCenter
         )
+        self.mensagem.setMinimumHeight(46)
 
         layout_principal.addWidget(titulo)
         layout_principal.addWidget(subtitulo)
-        layout_principal.addSpacing(15)
+        layout_principal.addSpacing(20)
         layout_principal.addWidget(formulario)
         layout_principal.addWidget(
             self.mensagem
@@ -208,59 +224,132 @@ class JanelaLogin(QWidget):
         self.setStyleSheet(
             """
             QWidget {
-                background-color: #f4f6f8;
-                color: #243128;
+                background-color: #f5f6f8;
+                color: #18181b;
                 font-family: "Segoe UI";
                 font-size: 10pt;
             }
 
+            QLabel {
+                background-color: transparent;
+                color: #18181b;
+            }
+
             QLabel#tituloLogin {
-                color: #1d3426;
+                color: #111111;
                 font-family: "Segoe UI Semibold";
                 font-size: 28pt;
             }
 
             QLabel#subtituloLogin {
-                color: #647269;
+                color: #52525b;
+                font-size: 10pt;
+            }
+            
+            QLabel#rotuloCampo {
+                background-color: transparent;
+                color: #18181b;
+                border: none;
+                padding: 0 0 3px 0;
+                font-family: "Segoe UI Semibold";
+                font-size: 10pt;
             }
 
             QFrame#cartaoLogin {
                 background-color: #ffffff;
-                border: 1px solid #ccd6ce;
+                border: 1px solid #e4e4e7;
                 border-radius: 12px;
             }
 
             QLineEdit {
                 background-color: #ffffff;
-                color: #243128;
-                border: 1px solid #aebcb1;
-                border-radius: 7px;
-                padding: 9px;
-                min-height: 28px;
+                color: #18181b;
+                border: 1px solid #d4d4d8;
+                border-radius: 8px;
+                padding: 9px 11px;
+                min-height: 34px;
+                selection-background-color: #f5c418;
+                selection-color: #111111;
+            }
+
+            QLineEdit:hover {
+                border-color: #a1a1aa;
             }
 
             QLineEdit:focus {
-                border: 2px solid #3b684a;
+                border: 2px solid #18181b;
+            }
+
+            QLineEdit::placeholder {
+                color: #a1a1aa;
+            }
+
+            QCheckBox {
+                background-color: transparent;
+                color: #18181b;
+                spacing: 8px;
+            }
+
+            QCheckBox::indicator {
+                width: 18px;
+                height: 18px;
+                background-color: #ffffff;
+                border: 1px solid #a1a1aa;
+                border-radius: 4px;
+            }
+
+            QCheckBox::indicator:hover {
+                border-color: #18181b;
+            }
+
+            QCheckBox::indicator:checked {
+                background-color: #18181b;
+                border-color: #18181b;
             }
 
             QPushButton#botaoEntrar {
-                background-color: #3b684a;
+                background-color: #c62828;
                 color: #ffffff;
-                border: 1px solid #294a35;
-                border-radius: 7px;
+                border: 1px solid #a31d1d;
+                border-radius: 8px;
+                padding: 9px 16px;
+                min-height: 34px;
                 font-family: "Segoe UI Semibold";
+                font-size: 10pt;
             }
 
             QPushButton#botaoEntrar:hover {
-                background-color: #467c58;
+                background-color: #d32f2f;
+                border-color: #b71c1c;
+                color: #ffffff;
+            }
+
+            QPushButton#botaoEntrar:pressed {
+                background-color: #8e1818;
+                border-color: #7f1515;
+                color: #ffffff;
+}
+
+            QPushButton#botaoEntrar:disabled {
+                background-color: #e4e4e7;
+                color: #a1a1aa;
+                border-color: #d4d4d8;
             }
 
             QLabel#mensagemLogin {
-                background-color: #e4eee6;
-                color: #294a35;
-                border: 1px solid #b7cbbb;
-                border-radius: 7px;
-                padding: 9px;
+                background-color: #fffbeb;
+                color: #18181b;
+                border: 1px solid #f3d049;
+                border-radius: 8px;
+                padding: 10px;
+                font-family: "Segoe UI Medium";
+            }
+
+            QToolTip {
+                background-color: #18181b;
+                color: #ffffff;
+                border: 1px solid #f5c418;
+                padding: 6px;
             }
             """
         )

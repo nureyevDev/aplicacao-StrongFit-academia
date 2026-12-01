@@ -36,7 +36,7 @@ class JanelaAlterarSenha(QDialog):
         self.setModal(True)
         self.setFixedSize(
             500,
-            430,
+            600,
         )
 
         self.montar_interface()
@@ -158,6 +158,10 @@ class JanelaAlterarSenha(QDialog):
         self.botao_cancelar = QPushButton(
             "Cancelar"
         )
+        self.botao_cancelar.setObjectName(
+            "botaoCancelar"
+        )
+        
         self.botao_cancelar.clicked.connect(
             self.reject
         )
@@ -242,80 +246,153 @@ class JanelaAlterarSenha(QDialog):
         self.setStyleSheet(
             """
             QDialog {
-                background-color: #f4f6f8;
+                background-color: #f5f6f8;
             }
 
             QWidget {
-                color: #243128;
+                color: #18181b;
                 font-family: "Segoe UI";
                 font-size: 10pt;
             }
 
+            QLabel {
+                background-color: transparent;
+                color: #18181b;
+            }
+
             QLabel#tituloDialogo {
-                color: #1d3426;
+                color: #111111;
                 font-family: "Segoe UI Semibold";
-                font-size: 19pt;
+                font-size: 20pt;
             }
 
             QLabel#descricaoDialogo {
-                color: #647269;
+                color: #52525b;
+                font-size: 10pt;
             }
 
             QFrame#cartaoSenha {
                 background-color: #ffffff;
-                border: 1px solid #ccd6ce;
-                border-radius: 10px;
+                border: 1px solid #e4e4e7;
+                border-radius: 12px;
             }
 
             QLineEdit {
                 background-color: #ffffff;
-                color: #243128;
-                border: 1px solid #aebcb1;
-                border-radius: 7px;
-                padding: 8px 9px;
-                min-height: 28px;
+                color: #18181b;
+                border: 1px solid #d4d4d8;
+                border-radius: 8px;
+                padding: 9px 11px;
+                min-height: 34px;
+                selection-background-color: #f5c418;
+                selection-color: #111111;
+            }
+
+            QLineEdit:hover {
+                border-color: #a1a1aa;
             }
 
             QLineEdit:focus {
-                border: 2px solid #3b684a;
+                border: 2px solid #18181b;
+            }
+
+            QLineEdit::placeholder {
+                color: #a1a1aa;
+            }
+
+            QCheckBox {
+                background-color: transparent;
+                color: #18181b;
+                spacing: 8px;
+            }
+
+            QCheckBox::indicator {
+                width: 18px;
+                height: 18px;
+                background-color: #ffffff;
+                border: 1px solid #a1a1aa;
+                border-radius: 4px;
+            }
+
+            QCheckBox::indicator:hover {
+                border-color: #18181b;
+            }
+
+            QCheckBox::indicator:checked {
+                background-color: #18181b;
+                border-color: #18181b;
             }
 
             QLabel#avisoSenha {
-                background-color: #fff3d6;
-                color: #694c17;
-                border: 1px solid #dcbf7b;
-                border-radius: 7px;
-                padding: 9px;
+                background-color: #fffbeb;
+                color: #713f12;
+                border: 1px solid #f3d049;
+                border-radius: 8px;
+                padding: 10px;
             }
 
             QPushButton {
-                background-color: #e1e9e3;
-                color: #294a35;
-                border: 1px solid #aebcb1;
-                border-radius: 7px;
+                background-color: #f4f4f5;
+                color: #18181b;
+                border: 1px solid #d4d4d8;
+                border-radius: 8px;
                 padding: 8px 15px;
-                min-height: 28px;
+                min-height: 30px;
+                font-family: "Segoe UI Medium";
             }
 
             QPushButton:hover {
-                background-color: #cfddd2;
+                background-color: #e4e4e7;
+                border-color: #a1a1aa;
+            }
+
+            QPushButton:pressed {
+                background-color: #d4d4d8;
             }
 
             QPushButton:disabled {
-                background-color: #e6ebe7;
-                color: #879189;
-                border-color: #ccd4ce;
+                background-color: #e4e4e7;
+                color: #a1a1aa;
+                border-color: #d4d4d8;
             }
 
             QPushButton#botaoPrimario {
-                background-color: #3b684a;
-                color: #ffffff;
-                border-color: #294a35;
+                background-color: #18181b;
+                color: #f5c418;
+                border: 1px solid #18181b;
                 font-family: "Segoe UI Semibold";
             }
 
             QPushButton#botaoPrimario:hover {
-                background-color: #467c58;
+                background-color: #27272a;
+                border-color: #27272a;
+            }
+
+            QPushButton#botaoPrimario:pressed {
+                background-color: #09090b;
+            }
+            
+            QPushButton#botaoCancelar {
+                background-color: #ffffff;
+                color: #c62828;
+                border: 1px solid #c62828;
+            }
+
+            QPushButton#botaoCancelar:hover {
+                background-color: #fff1f1;
+                color: #a31d1d;
+                border-color: #a31d1d;
+            }
+
+            QPushButton#botaoCancelar:pressed {
+                background-color: #fee2e2;
+            }
+
+            QToolTip {
+                background-color: #18181b;
+                color: #ffffff;
+                border: 1px solid #f5c418;
+                padding: 6px;
             }
             """
         )
