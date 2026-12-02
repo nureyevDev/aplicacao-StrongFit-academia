@@ -191,33 +191,24 @@ def registrar_pagamento(
                 JOIN matricula m
                     ON m.id = men.matricula_id
                 WHERE m.aluno_id = ?
-                AND men.situacao = 'atrasada'
+                  AND men.situacao = 'atrasada'
                 """,
-                (mensalidade["aluno_id"],),
+                (
+                    mensalidade["aluno_id"],
+                ),
             ).fetchone()["quantidade"]
 
             if pendencias == 0:
-                pendencias = conexao.execute(
-                    """
-                    SELECT COUNT(*) AS quantidade
-                    FROM mensalidade men
-                    JOIN matricula m
-                        ON m.id = men.matricula_id
-                    WHERE m.aluno_id = ?
-                    AND men.situacao = 'atrasada'
-                    """,
-                    (mensalidade["aluno_id"],),
-                ).fetchone()["quantidade"]
+                repo.atualizar_situacao_aluno(
+                    conexao,
+                    mensalidade["aluno_id"],
+                    "ativo",
+                )
 
-                if pendencias == 0:
-                    repo.atualizar_situacao_aluno(
-                        conexao,
-                        mensalidade["aluno_id"],
-                        "ativo",
-                    )
-                
+            return pagamento_id
 
     except sqlite3.IntegrityError as erro:
         raise RegraNegocioErro(
             "Não foi possível registrar o pagamento."
         ) from erro
+                
