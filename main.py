@@ -2,6 +2,7 @@ import sys
 
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
+from strongfit.tema import ESTILO_GLOBAL
 
 from strongfit.db import (
     conectar,
@@ -22,6 +23,10 @@ from strongfit.ui.janela_principal import (
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
+    
+    app.setStyleSheet(
+        ESTILO_GLOBAL
+    )
 
     app.setApplicationName(
         "StrongFit Academia"

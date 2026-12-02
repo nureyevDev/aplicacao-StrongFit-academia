@@ -223,3 +223,135 @@ def contar_matriculas_por_situacao(
         )
 
     return resultado
+
+def listar_receita_ultimos_meses(
+    conexao,
+    limite=6,
+):
+    return conexao.execute(
+        """
+        WITH RECURSIVE meses(indice, competencia) AS (
+            SELECT
+                0,
+                strftime(
+                    '%Y-%m',
+                    'now',
+                    'start of month'
+                )
+
+            UNION ALL
+
+            SELECT
+                indice + 1,
+                strftime(
+                    '%Y-%m',
+                    'now',
+                    'start of month',
+                    printf(
+                        '-%d months',
+                        indice + 1
+                    )
+                )
+            FROM meses
+            WHERE indice + 1 < ?
+        )
+        SELECT
+            meses.competencia,
+            COALESCE(
+                SUM(pag.valor),
+                0
+            ) AS total
+        FROM meses
+        LEFT JOIN pagamento pag
+            ON strftime(
+                '%Y-%m',
+                pag.data_pagamento
+            ) = meses.competencia
+        GROUP BY
+            meses.competencia,
+            meses.indice
+        ORDER BY meses.competencia
+        """,
+        (limite,),
+    ).fetchall()
+
+
+def distribuicao_planos_ativos(
+    conexao,
+):
+    return conexao.execute(
+        """
+        SELECT
+            p.nome AS plano,
+            COUNT(m.id) AS quantidade
+        FROM plano p
+        LEFT JOIN matricula m
+            ON m.plano_id = p.id
+           AND m.situacao = 'ativa'
+        GROUP BY
+            p.id,
+            p.nome
+        HAVING COUNT(m.id) > 0
+        ORDER BY quantidade DESC
+        """
+    ).fetchall()
+
+
+def movimentacao_ultimos_meses(
+    conexao,
+    limite=3,
+):
+    return conexao.execute(
+        """
+        WITH RECURSIVE meses(indice, competencia) AS (
+            SELECT
+                0,
+                strftime(
+                    '%Y-%m',
+                    'now',
+                    'start of month'
+                )
+
+            UNION ALL
+
+            SELECT
+                indice + 1,
+                strftime(
+                    '%Y-%m',
+                    'now',
+                    'start of month',
+                    printf(
+                        '-%d months',
+                        indice + 1
+                    )
+                )
+            FROM meses
+            WHERE indice + 1 < ?
+        )
+        SELECT
+            meses.competencia,
+
+            (
+                SELECT COUNT(*)
+                FROM matricula m
+                WHERE strftime(
+                    '%Y-%m',
+                    m.data_inicio
+                ) = meses.competencia
+            ) AS novas,
+
+            (
+                SELECT COUNT(*)
+                FROM matricula m
+                WHERE m.situacao = 'encerrada'
+                  AND strftime(
+                      '%Y-%m',
+                      m.data_vencimento
+                  ) = meses.competencia
+            ) AS encerradas
+
+        FROM meses
+        ORDER BY meses.competencia
+        """,
+        (limite,),
+    ).fetchall()

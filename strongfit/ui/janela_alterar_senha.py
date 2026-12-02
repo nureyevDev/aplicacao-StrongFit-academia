@@ -46,8 +46,7 @@ class JanelaAlterarSenha(QDialog):
         )
 
         self.montar_interface()
-        self.aplicar_estilo()
-
+        
     def montar_interface(self):
         layout_principal = QVBoxLayout(self)
         layout_principal.setContentsMargins(

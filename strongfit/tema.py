@@ -1,0 +1,683 @@
+ESTILO_GLOBAL = """
+/* =========================================================
+   BASE DA APLICAÇÃO
+   ========================================================= */
+
+QMainWindow,
+QDialog,
+QWidget#pagina,
+QWidget#conteudoDashboard,
+QWidget#conteudoPaginaAlunos {
+    background-color: #F7F8FA;
+}
+
+/* =========================================================
+   TELA DE LOGIN
+   ========================================================= */
+
+QWidget#janelaLogin {
+    background-color: #F8C719;
+}
+
+QWidget#janelaLogin QLabel {
+    background-color: transparent;
+    color: #18181B;
+}
+
+QWidget#janelaLogin QLabel#logoLogin {
+    background-color: transparent;
+    border: none;
+    padding: 4px;
+}
+
+QWidget#janelaLogin QLabel#subtituloLogin {
+    background-color: transparent;
+    color: #3F3F46;
+    font-family: "Segoe UI Medium";
+    font-size: 10pt;
+}
+
+QWidget#janelaLogin QLabel#rotuloCampo {
+    background-color: transparent;
+    color: #18181B;
+    border: none;
+    padding: 0 0 3px 0;
+    font-family: "Segoe UI Semibold";
+}
+
+QWidget#janelaLogin QFrame#cartao {
+    background-color: #FFFFFF;
+    border: 1px solid #E1B00A;
+    border-radius: 14px;
+}
+
+QWidget#janelaLogin QLineEdit {
+    background-color: #FFFFFF;
+    color: #18181B;
+    border: 1px solid #C9CDD4;
+    border-radius: 9px;
+    padding: 9px 12px;
+    min-height: 34px;
+}
+
+QWidget#janelaLogin QLineEdit:hover {
+    border-color: #9096A0;
+}
+
+QWidget#janelaLogin QLineEdit:focus {
+    border: 2px solid #18181B;
+}
+
+QWidget#janelaLogin QCheckBox {
+    background-color: transparent;
+    color: #18181B;
+}
+
+QWidget#janelaLogin QPushButton#botaoEntrar {
+    background-color: #D62F2F;
+    color: #FFFFFF;
+    border: 1px solid #BC2222;
+    border-radius: 9px;
+    padding: 10px 16px;
+    min-height: 34px;
+    font-family: "Segoe UI Semibold";
+}
+
+QWidget#janelaLogin QPushButton#botaoEntrar:hover {
+    background-color: #E23C3C;
+    color: #FFFFFF;
+    border-color: #B91C1C;
+}
+
+QWidget#janelaLogin QPushButton#botaoEntrar:pressed {
+    background-color: #A91F1F;
+    color: #FFFFFF;
+}
+
+QWidget#janelaLogin QPushButton#botaoEntrar:disabled {
+    background-color: #E5E7EB;
+    color: #9CA3AF;
+    border-color: #D1D5DB;
+}
+
+QWidget#janelaLogin QLabel#mensagem {
+    background-color: #FFF4C2;
+    color: #3F3500;
+    border: 1px solid #D9A900;
+    border-radius: 9px;
+    padding: 10px 12px;
+}
+
+QWidget {
+    color: #18181B;
+    font-family: "Segoe UI";
+    font-size: 10pt;
+}
+
+QLabel {
+    background-color: transparent;
+}
+
+
+/* =========================================================
+   BARRA LATERAL
+   ========================================================= */
+
+QFrame#barraLateral {
+    background-color: #F8C719;
+    border: none;
+    border-right: 1px solid #E5B710;
+}
+
+QLabel#logoLateral {
+    background-color: transparent;
+    border: none;
+    padding: 2px;
+}
+
+QLabel#descricaoSistema {
+    color: #27272A;
+    font-size: 9pt;
+    font-family: "Segoe UI Medium";
+    padding-bottom: 10px;
+}
+
+QPushButton[menu="true"] {
+    background-color: transparent;
+    color: #18181B;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 15px;
+    min-height: 28px;
+    text-align: left;
+    font-family: "Segoe UI Medium";
+    font-size: 10pt;
+}
+
+QPushButton[menu="true"]:hover {
+    background-color: rgba(24, 24, 27, 0.09);
+}
+
+QPushButton[menu="true"]:checked {
+    background-color: #18181B;
+    color: #F8C719;
+    font-family: "Segoe UI Semibold";
+}
+
+QPushButton[menu="true"]:disabled {
+    background-color: transparent;
+    color: rgba(24, 24, 27, 0.38);
+    border: none;
+}
+
+QLabel#usuarioLogado {
+    background-color: transparent;
+    color: #18181B;
+    border-top: 1px solid rgba(24, 24, 27, 0.16);
+    border-radius: 0;
+    padding: 14px 5px 8px 5px;
+    font-family: "Segoe UI Semibold";
+}
+
+QPushButton#botaoMinhaSenha {
+    background-color: transparent;
+    color: #18181B;
+    border: 1px solid #18181B;
+    border-radius: 9px;
+    padding: 9px 14px;
+    min-height: 30px;
+    font-family: "Segoe UI Semibold";
+}
+
+QPushButton#botaoMinhaSenha:hover {
+    background-color: rgba(24, 24, 27, 0.08);
+}
+
+QPushButton#botaoSair {
+    background-color: #D62F2F;
+    color: #FFFFFF;
+    border: 1px solid #BC2222;
+    border-radius: 9px;
+    padding: 9px 14px;
+    min-height: 30px;
+    font-family: "Segoe UI Semibold";
+}
+
+QPushButton#botaoSair:hover {
+    background-color: #E23C3C;
+}
+
+QPushButton#botaoSair:pressed {
+    background-color: #A91F1F;
+}
+
+QLabel#versao {
+    color: #3F3F46;
+    font-size: 8pt;
+    padding-top: 5px;
+}
+
+
+/* =========================================================
+   TÍTULOS
+   ========================================================= */
+
+QLabel#tituloPagina {
+    color: #111318;
+    font-family: "Segoe UI Semibold";
+    font-size: 23pt;
+}
+
+QLabel#subtituloPagina {
+    color: #667085;
+    font-size: 10pt;
+}
+
+QLabel#tituloSecao {
+    color: #18181B;
+    font-family: "Segoe UI Semibold";
+    font-size: 12pt;
+}
+
+QLabel#textoAuxiliar {
+    color: #71717A;
+    font-size: 9pt;
+}
+
+
+/* =========================================================
+   CARTÕES
+   ========================================================= */
+
+QFrame#cartao,
+QFrame#cartaoGrafico,
+QFrame#cartaoTabela {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EB;
+    border-radius: 12px;
+}
+
+QFrame#cartaoIndicador {
+    background-color: #FFFFFF;
+    border: 1px solid #E3E6EB;
+    border-radius: 12px;
+}
+
+QFrame#cartao:hover,
+QFrame#cartaoIndicador:hover {
+    border-color: #C7CBD2;
+}
+
+QLabel#valorIndicador {
+    color: #15171C;
+    font-family: "Segoe UI Semibold";
+    font-size: 22pt;
+}
+
+QLabel#rotuloIndicador {
+    color: #667085;
+    font-size: 10pt;
+}
+
+QLabel#variacaoPositiva {
+    color: #139C50;
+    font-family: "Segoe UI Semibold";
+    font-size: 9pt;
+}
+
+QLabel#variacaoNegativa {
+    color: #DC2626;
+    font-family: "Segoe UI Semibold";
+    font-size: 9pt;
+}
+
+QLabel#iconeIndicador {
+    background-color: #FFF4C2;
+    color: #C78F00;
+    border-radius: 20px;
+    font-family: "Segoe UI Semibold";
+    font-size: 15pt;
+    min-width: 40px;
+    min-height: 40px;
+    max-width: 40px;
+    max-height: 40px;
+}
+
+
+/* =========================================================
+   CAMPOS DE FORMULÁRIO
+   ========================================================= */
+
+QLineEdit,
+QComboBox,
+QDateEdit,
+QDateTimeEdit,
+QSpinBox,
+QDoubleSpinBox,
+QTextEdit {
+    background-color: #FFFFFF;
+    color: #18181B;
+    border: 1px solid #D7DAE0;
+    border-radius: 9px;
+    padding: 8px 11px;
+    min-height: 30px;
+    selection-background-color: #F8C719;
+    selection-color: #18181B;
+}
+
+QLineEdit:hover,
+QComboBox:hover,
+QDateEdit:hover,
+QDateTimeEdit:hover,
+QSpinBox:hover,
+QDoubleSpinBox:hover,
+QTextEdit:hover {
+    border-color: #AEB3BC;
+}
+
+QLineEdit:focus,
+QComboBox:focus,
+QDateEdit:focus,
+QDateTimeEdit:focus,
+QSpinBox:focus,
+QDoubleSpinBox:focus,
+QTextEdit:focus {
+    border: 2px solid #24262D;
+}
+
+QLineEdit:disabled,
+QComboBox:disabled,
+QDateEdit:disabled,
+QDateTimeEdit:disabled,
+QSpinBox:disabled,
+QDoubleSpinBox:disabled,
+QTextEdit:disabled {
+    background-color: #ECEEF1;
+    color: #8C919B;
+    border-color: #D7DAE0;
+}
+
+QComboBox {
+    padding-right: 32px;
+}
+
+QComboBox::drop-down {
+    width: 30px;
+    border: none;
+    border-left: 1px solid #E3E6EB;
+    background-color: #F5F6F8;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+QComboBox::drop-down:hover {
+    background-color: #ECEEF1;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #18181B;
+    border: 1px solid #D7DAE0;
+    border-radius: 7px;
+    padding: 4px;
+    outline: none;
+    selection-background-color: #FFF0A3;
+    selection-color: #18181B;
+}
+
+QDateEdit::drop-down,
+QDateTimeEdit::drop-down {
+    width: 30px;
+    border: none;
+    border-left: 1px solid #E3E6EB;
+    background-color: #F5F6F8;
+}
+
+QAbstractSpinBox::up-button,
+QAbstractSpinBox::down-button {
+    width: 25px;
+    background-color: #F5F6F8;
+    border: none;
+    border-left: 1px solid #E3E6EB;
+}
+
+QAbstractSpinBox::up-button:hover,
+QAbstractSpinBox::down-button:hover {
+    background-color: #E5E7EB;
+}
+
+
+/* =========================================================
+   BOTÕES
+   ========================================================= */
+
+QPushButton {
+    background-color: #FFFFFF;
+    color: #18181B;
+    border: 1px solid #D7DAE0;
+    border-radius: 9px;
+    padding: 9px 15px;
+    min-height: 29px;
+    font-family: "Segoe UI Medium";
+}
+
+QPushButton:hover {
+    background-color: #F3F4F6;
+    border-color: #AEB3BC;
+}
+
+QPushButton:pressed {
+    background-color: #E5E7EB;
+}
+
+QPushButton:disabled {
+    background-color: #E9EBEE;
+    color: #A0A4AC;
+    border-color: #D7DAE0;
+}
+
+QPushButton#botaoPrimario {
+    background-color: #18191E;
+    color: #FFFFFF;
+    border: 1px solid #18191E;
+    font-family: "Segoe UI Semibold";
+}
+
+QPushButton#botaoPrimario:hover {
+    background-color: #292B32;
+}
+
+QPushButton#botaoPrimario:pressed {
+    background-color: #090A0C;
+}
+
+QPushButton#botaoPerigo {
+    background-color: #D62F2F;
+    color: #FFFFFF;
+    border: 1px solid #BC2222;
+    font-family: "Segoe UI Semibold";
+}
+
+QPushButton#botaoPerigo:hover {
+    background-color: #E23C3C;
+}
+
+QPushButton#botaoSecundario {
+    background-color: #FFF3B5;
+    color: #18181B;
+    border: 1px solid #E2BE24;
+}
+
+
+/* =========================================================
+   CHECKBOXES
+   ========================================================= */
+
+QCheckBox {
+    color: #18181B;
+    spacing: 8px;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    background-color: #FFFFFF;
+    border: 1px solid #AEB3BC;
+    border-radius: 5px;
+}
+
+QCheckBox::indicator:hover {
+    border-color: #18181B;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #18181B;
+    border-color: #18181B;
+}
+
+
+/* =========================================================
+   TABELAS
+   ========================================================= */
+
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #FAFAFB;
+    color: #18181B;
+    border: 1px solid #E3E6EB;
+    border-radius: 9px;
+    gridline-color: #E9EBEE;
+    outline: none;
+}
+
+QTableWidget::item {
+    padding: 8px;
+    border-bottom: 1px solid #EEF0F2;
+}
+
+QTableWidget::item:hover {
+    background-color: #FFF9DC;
+}
+
+QTableWidget::item:selected {
+    background-color: #FFF0A3;
+    color: #18181B;
+}
+
+QHeaderView::section {
+    background-color: #F5F6F8;
+    color: #344054;
+    border: none;
+    border-bottom: 1px solid #E3E6EB;
+    border-right: 1px solid #E9EBEE;
+    padding: 10px;
+    font-family: "Segoe UI Semibold";
+}
+
+QTableCornerButton::section {
+    background-color: #F5F6F8;
+    border: none;
+    border-bottom: 1px solid #E3E6EB;
+}
+
+
+/* =========================================================
+   ABAS
+   ========================================================= */
+
+QTabWidget::pane {
+    background-color: transparent;
+    border: none;
+}
+
+QTabBar::tab {
+    background-color: #ECEEF1;
+    color: #525866;
+    border: 1px solid #D7DAE0;
+    border-bottom: none;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 10px 17px;
+    min-width: 125px;
+    font-family: "Segoe UI Medium";
+}
+
+QTabBar::tab:hover {
+    background-color: #E3E5E9;
+}
+
+QTabBar::tab:selected {
+    background-color: #18191E;
+    color: #F8C719;
+    font-family: "Segoe UI Semibold";
+}
+
+
+/* =========================================================
+   MENSAGENS E STATUS
+   ========================================================= */
+
+QLabel#mensagem,
+QLabel#destaque {
+    background-color: #FFF9DC;
+    color: #3F3500;
+    border: 1px solid #EFD45D;
+    border-radius: 9px;
+    padding: 10px 12px;
+}
+
+QLabel#statusPendente {
+    background-color: #FFF3CD;
+    color: #A16207;
+    border-radius: 12px;
+    padding: 5px 10px;
+}
+
+QLabel#statusAtrasado {
+    background-color: #FEE2E2;
+    color: #C81E1E;
+    border-radius: 12px;
+    padding: 5px 10px;
+}
+
+QLabel#statusPago {
+    background-color: #DCFCE7;
+    color: #15803D;
+    border-radius: 12px;
+    padding: 5px 10px;
+}
+
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
+
+QScrollArea {
+    background-color: transparent;
+    border: none;
+}
+
+QScrollArea > QWidget > QWidget {
+    background-color: #F7F8FA;
+}
+
+QScrollBar:vertical {
+    background-color: transparent;
+    width: 11px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: #C6CAD1;
+    border-radius: 5px;
+    min-height: 35px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: #9BA1AB;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    background-color: transparent;
+    height: 11px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: #C6CAD1;
+    border-radius: 5px;
+    min-width: 35px;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0;
+}
+
+
+/* =========================================================
+   SPLITTER E TOOLTIPS
+   ========================================================= */
+
+QSplitter::handle {
+    background-color: #E3E6EB;
+    height: 5px;
+    width: 5px;
+}
+
+QSplitter::handle:hover {
+    background-color: #F8C719;
+}
+
+QToolTip {
+    background-color: #18191E;
+    color: #FFFFFF;
+    border: 1px solid #F8C719;
+    padding: 6px;
+}
+"""

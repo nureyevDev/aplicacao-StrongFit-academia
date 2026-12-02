@@ -22,6 +22,8 @@ class JanelaLogin(QWidget):
 
     def __init__(self, conexao):
         super().__init__()
+        
+        self.setObjectName("janelaLogin")
 
         self.conexao = conexao
 
@@ -39,7 +41,6 @@ class JanelaLogin(QWidget):
         )
 
         self.montar_interface()
-        self.aplicar_estilo()
 
     def montar_interface(self):
         layout_principal = QVBoxLayout(self)
@@ -85,7 +86,7 @@ class JanelaLogin(QWidget):
 
         formulario = QFrame()
         formulario.setObjectName(
-            "cartaoLogin"
+            "cartao"
         )
 
         layout_formulario = QVBoxLayout(
@@ -186,7 +187,7 @@ class JanelaLogin(QWidget):
             "Informe seu login e senha."
         )
         self.mensagem.setObjectName(
-            "mensagemLogin"
+            "mensagem"
         )
         self.mensagem.setWordWrap(True)
         self.mensagem.setAlignment(
