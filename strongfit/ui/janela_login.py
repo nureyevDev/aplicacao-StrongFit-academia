@@ -1,4 +1,6 @@
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QIcon, QPixmap
+
 from PySide6.QtWidgets import (
     QCheckBox,
     QFrame,
@@ -10,6 +12,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from strongfit.recursos import caminho_logo
 from strongfit import servicos_usuarios
 from strongfit.erros import RegraNegocioErro
 
@@ -25,6 +28,11 @@ class JanelaLogin(QWidget):
         self.setWindowTitle(
             "StrongFit | Acesso"
         )
+        
+        self.setWindowIcon(
+            QIcon(caminho_logo())
+        )
+        
         self.setFixedSize(
             560,
             670,
@@ -43,11 +51,27 @@ class JanelaLogin(QWidget):
         )
         layout_principal.setSpacing(14)
 
-        titulo = QLabel("StrongFit")
-        titulo.setObjectName("tituloLogin")
+        titulo = QLabel()
+        titulo.setObjectName("logoLogin")
         titulo.setAlignment(
             Qt.AlignmentFlag.AlignCenter
         )
+
+        pixmap_logo = QPixmap(
+            caminho_logo()
+        )
+
+        if not pixmap_logo.isNull():
+            titulo.setPixmap(
+                pixmap_logo.scaled(
+                    300,
+                    100,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
+        else:
+            titulo.setText("StrongFit")
 
         subtitulo = QLabel(
             "Sistema de gestão da academia"
@@ -235,10 +259,10 @@ class JanelaLogin(QWidget):
                 color: #18181b;
             }
 
-            QLabel#tituloLogin {
-                color: #111111;
-                font-family: "Segoe UI Semibold";
-                font-size: 28pt;
+            QLabel#logoLogin {
+                background-color: transparent;
+                border: none;
+                padding: 4px;
             }
 
             QLabel#subtituloLogin {

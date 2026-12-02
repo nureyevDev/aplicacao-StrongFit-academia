@@ -1,11 +1,13 @@
 import sys
 
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
 from strongfit.db import (
     conectar,
     preparar_banco,
 )
+from strongfit.recursos import caminho_logo
 from strongfit.servicos_inadimplencia import (
     atualizar_inadimplencia,
 )
@@ -20,6 +22,16 @@ from strongfit.ui.janela_principal import (
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
+
+    app.setApplicationName(
+        "StrongFit Academia"
+    )
+    app.setOrganizationName(
+        "StrongFit"
+    )
+    app.setWindowIcon(
+        QIcon(caminho_logo())
+    )
 
     conexao = conectar()
     preparar_banco(conexao)
@@ -36,7 +48,6 @@ def main():
             estado["principal"] = None
 
         login = JanelaLogin(conexao)
-
         estado["login"] = login
 
         login.login_realizado.connect(
@@ -57,7 +68,6 @@ def main():
             conexao,
             usuario,
         )
-
         estado["principal"] = principal
 
         principal.logout_solicitado.connect(

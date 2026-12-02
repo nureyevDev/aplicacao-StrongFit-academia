@@ -1,4 +1,5 @@
 from PySide6.QtCore import Qt, Signal
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
     QButtonGroup,
     QFrame,
@@ -12,6 +13,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from strongfit.recursos import caminho_logo
 from strongfit.ui.pagina_alunos import PaginaAlunos
 from strongfit.ui.pagina_inicio import PaginaInicio
 from strongfit.ui.pagina_planos import PaginaPlanos
@@ -21,6 +23,8 @@ from strongfit.ui.pagina_congelamentos import PaginaCongelamentos
 from strongfit.ui.pagina_relatorios import PaginaRelatorios
 from strongfit.ui.pagina_usuarios import PaginaUsuarios
 from strongfit.ui.janela_alterar_senha import JanelaAlterarSenha
+
+
 
 class JanelaPrincipal(QMainWindow):
     logout_solicitado = Signal()
@@ -34,7 +38,12 @@ class JanelaPrincipal(QMainWindow):
             f"StrongFit Academia | "
             f"{self.usuario['nome']}"
         )
-        self.resize(1280, 760)
+        
+        self.setWindowIcon(
+            QIcon(caminho_logo())
+        )
+        
+        self.resize(1440, 850)
         self.setMinimumSize(1050, 650)
 
         self.montar_interface()
@@ -145,8 +154,27 @@ class JanelaPrincipal(QMainWindow):
         )
         layout.setSpacing(8)
 
-        nome = QLabel("StrongFit")
-        nome.setObjectName("nomeSistema")
+        logo = QLabel()
+        logo.setObjectName("logoLateral")
+        logo.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
+
+        pixmap_logo = QPixmap(
+            caminho_logo()
+        )
+
+        if not pixmap_logo.isNull():
+            logo.setPixmap(
+                pixmap_logo.scaled(
+                    195,
+                    82,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
+        else:
+            logo.setText("StrongFit")
 
         descricao = QLabel(
             "Gestão da academia"
@@ -154,8 +182,11 @@ class JanelaPrincipal(QMainWindow):
         descricao.setObjectName(
             "descricaoSistema"
         )
+        descricao.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
 
-        layout.addWidget(nome)
+        layout.addWidget(logo)
         layout.addWidget(descricao)
         layout.addSpacing(24)
 
@@ -800,6 +831,19 @@ class JanelaPrincipal(QMainWindow):
             QScrollBar::add-line:vertical,
             QScrollBar::sub-line:vertical {
                 height: 0;
+            }
+            
+            QLabel#logoLateral {
+                background-color: transparent;
+                border: none;
+                padding: 2px;
+            }
+
+            QLabel#descricaoSistema {
+                color: #27272a;
+                font-family: "Segoe UI Medium";
+                font-size: 9pt;
+                padding-bottom: 8px;
             }
             """
         )

@@ -1,4 +1,5 @@
 from PySide6.QtCore import Signal
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
     QCheckBox,
     QDialog,
@@ -12,6 +13,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
+from strongfit.recursos import caminho_logo
 from strongfit import servicos_usuarios
 from strongfit.erros import RegraNegocioErro
 
@@ -33,6 +35,10 @@ class JanelaAlterarSenha(QDialog):
         self.setWindowTitle(
             "StrongFit | Alterar senha"
         )
+        
+        self.setWindowIcon(
+            QIcon(caminho_logo())
+        )
         self.setModal(True)
         self.setFixedSize(
             500,
@@ -50,6 +56,27 @@ class JanelaAlterarSenha(QDialog):
             28,
             26,
         )
+        
+        logo = QLabel()
+        logo.setObjectName("logoDialogo")
+        logo.setAlignment(
+            Qt.AlignmentFlag.AlignCenter
+        )
+
+        pixmap_logo = QPixmap(
+            caminho_logo()
+        )
+
+        if not pixmap_logo.isNull():
+            logo.setPixmap(
+                pixmap_logo.scaled(
+                    210,
+                    75,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
+            
         layout_principal.setSpacing(14)
 
         titulo = QLabel(
@@ -70,6 +97,7 @@ class JanelaAlterarSenha(QDialog):
         )
         descricao.setWordWrap(True)
 
+        layout_principal.addWidget(logo)
         layout_principal.addWidget(titulo)
         layout_principal.addWidget(descricao)
 
