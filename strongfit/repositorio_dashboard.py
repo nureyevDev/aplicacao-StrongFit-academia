@@ -1,3 +1,14 @@
+from datetime import date
+
+
+def _primeiro_dia_da_competencia(fim_competencia):
+    if fim_competencia:
+        ano, mes = str(fim_competencia)[:7].split("-")
+        return f"{int(ano):04d}-{int(mes):02d}-01"
+
+    return date.today().replace(day=1).isoformat()
+
+
 def resumo_alunos(conexao):
     linha = conexao.execute(
         """
@@ -68,7 +79,7 @@ def resumo_financeiro_mes(
                 ) >= datetime(?)
                   AND datetime(
                     pag.data_pagamento
-                  ) < datetime(?)
+                ) < datetime(?)
             ) AS receita_mes,
 
             (
@@ -224,10 +235,17 @@ def contar_matriculas_por_situacao(
 
     return resultado
 
+
 def listar_receita_ultimos_meses(
     conexao,
     limite=6,
+    fim_competencia=None,
 ):
+    
+    ancora = _primeiro_dia_da_competencia(
+        fim_competencia
+    )
+
     return conexao.execute(
         """
         WITH RECURSIVE meses(indice, competencia) AS (
@@ -235,7 +253,7 @@ def listar_receita_ultimos_meses(
                 0,
                 strftime(
                     '%Y-%m',
-                    'now',
+                    ?,
                     'start of month'
                 )
 
@@ -245,7 +263,7 @@ def listar_receita_ultimos_meses(
                 indice + 1,
                 strftime(
                     '%Y-%m',
-                    'now',
+                    ?,
                     'start of month',
                     printf(
                         '-%d months',
@@ -272,7 +290,7 @@ def listar_receita_ultimos_meses(
             meses.indice
         ORDER BY meses.competencia
         """,
-        (limite,),
+        (ancora, ancora, limite),
     ).fetchall()
 
 
@@ -300,7 +318,13 @@ def distribuicao_planos_ativos(
 def movimentacao_ultimos_meses(
     conexao,
     limite=3,
+    fim_competencia=None,
 ):
+    
+    ancora = _primeiro_dia_da_competencia(
+        fim_competencia
+    )
+
     return conexao.execute(
         """
         WITH RECURSIVE meses(indice, competencia) AS (
@@ -308,7 +332,7 @@ def movimentacao_ultimos_meses(
                 0,
                 strftime(
                     '%Y-%m',
-                    'now',
+                    ?,
                     'start of month'
                 )
 
@@ -318,7 +342,7 @@ def movimentacao_ultimos_meses(
                 indice + 1,
                 strftime(
                     '%Y-%m',
-                    'now',
+                    ?,
                     'start of month',
                     printf(
                         '-%d months',
@@ -353,5 +377,96 @@ def movimentacao_ultimos_meses(
         FROM meses
         ORDER BY meses.competencia
         """,
-        (limite,),
+        (ancora, ancora, limite),
     ).fetchall()
+
+
+def listar_distribuicao_planos(
+    conexao,
+):
+    return conexao.execute(
+        """
+        SELECT
+            p.nome AS plano,
+            COUNT(m.id) AS quantidade
+        FROM plano p
+
+        JOIN matricula m
+            ON m.plano_id = p.id
+
+        WHERE m.situacao IN (
+            'ativa',
+            'congelada'
+        )
+
+        GROUP BY
+            p.id,
+            p.nome
+
+        ORDER BY
+            quantidade DESC,
+            p.nome COLLATE NOCASE
+        """
+    ).fetchall()
+
+
+def valor_em_atraso(conexao, competencia=None):
+    if competencia:
+        linha = conexao.execute(
+            """
+            SELECT COALESCE(SUM(valor), 0) AS total
+            FROM mensalidade
+            WHERE situacao = 'atrasada'
+              AND strftime('%Y-%m', data_vencimento) = ?
+            """,
+            (str(competencia)[:7],),
+        ).fetchone()
+    else:
+        linha = conexao.execute(
+            """
+            SELECT COALESCE(SUM(valor), 0) AS total
+            FROM mensalidade
+            WHERE situacao = 'atrasada'
+            """
+        ).fetchone()
+
+    return float(linha["total"] or 0)
+
+
+def receita_por_competencia(conexao, competencia):
+    linha = conexao.execute(
+        """
+        SELECT COALESCE(SUM(valor), 0) AS total
+        FROM pagamento
+        WHERE strftime('%Y-%m', data_pagamento) = ?
+        """,
+        (str(competencia)[:7],),
+    ).fetchone()
+
+    return float(linha["total"] or 0)
+
+
+def alunos_novos_no_mes(conexao, competencia):
+    linha = conexao.execute(
+        """
+        SELECT COUNT(*) AS total
+        FROM aluno
+        WHERE strftime('%Y-%m', criado_em) = ?
+        """,
+        (str(competencia)[:7],),
+    ).fetchone()
+
+    return int(linha["total"] or 0)
+
+
+def matriculas_novas_no_mes(conexao, competencia):
+    linha = conexao.execute(
+        """
+        SELECT COUNT(*) AS total
+        FROM matricula
+        WHERE strftime('%Y-%m', data_inicio) = ?
+        """,
+        (str(competencia)[:7],),
+    ).fetchone()
+
+    return int(linha["total"] or 0)

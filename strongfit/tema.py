@@ -680,4 +680,246 @@ QToolTip {
     border: 1px solid #F8C719;
     padding: 6px;
 }
+
+
+/* =========================================================
+   NOVO — DASHBOARD "VISÃO GERAL" (revisão do MVP 0.2)
+   Acrescentado sem remover nenhum seletor acima: tudo o que
+   já existia continua valendo; as regras abaixo só refinam
+   os componentes novos do dashboard.
+   ========================================================= */
+
+/* Subtítulo dos cartões de gráfico ("Evolução nos últimos...") */
+QLabel#subtituloGrafico {
+    color: #667085;
+    font-size: 9pt;
+    padding-bottom: 6px;
+}
+
+/* Total no centro do donut de planos */
+QLabel#totalDonut {
+    background-color: transparent;
+    color: #15171C;
+    font-family: "Segoe UI Semibold";
+    font-size: 20pt;
+    qproperty-alignment: AlignCenter;
+}
+
+/* Legenda lateral do donut */
+QLabel#legendaCor {
+    background-color: #E3E6EB;
+    border-radius: 6px;
+    min-width: 12px;
+    min-height: 12px;
+    max-width: 12px;
+    max-height: 12px;
+}
+
+QLabel#legendaNome {
+    color: #344054;
+    font-size: 10pt;
+}
+
+QLabel#legendaQuantidade {
+    color: #18181B;
+    font-family: "Segoe UI Semibold";
+    font-size: 10pt;
+}
+
+/* Variação neutra dos KPI cards ("sem base anterior", "0%") */
+QLabel#variacaoNeutra {
+    color: #667085;
+    font-family: "Segoe UI Semibold";
+    font-size: 9pt;
+}
+
+/* Ícone do KPI conforme o destaque do cartão.
+   A cor de fundo vem da propriedade dinâmica "destaque"
+   definida em CartaoIndicador. */
+QFrame#cartaoIndicador[destaque="padrao"] QLabel#iconeIndicador {
+    background-color: #FFF4C2;
+    color: #C78F00;
+}
+
+QFrame#cartaoIndicador[destaque="sucesso"] QLabel#iconeIndicador {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+QFrame#cartaoIndicador[destaque="perigo"] QLabel#iconeIndicador {
+    background-color: #FEE2E2;
+    color: #C81E1E;
+}
+
+QFrame#cartaoIndicador[destaque="aviso"] QLabel#iconeIndicador {
+    background-color: #FFEDD5;
+    color: #C2410C;
+}
+
+QFrame#cartaoIndicador[destaque="destaque"] QLabel#iconeIndicador {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+QFrame#cartaoIndicador[destaque="neutro"] QLabel#iconeIndicador {
+    background-color: #E5E7EB;
+    color: #525866;
+}
+
+/* Cartão de gráfico: leve destaque ao passar o mouse */
+QFrame#cartaoGrafico:hover {
+    border-color: #C7CBD2;
+}
+
+QChartView {
+    background-color: transparent;
+    border: none;
+}
+
+/* =========================================================
+   SELETORES MODERNOS (mês, filtros) E CAMPO DE BUSCA
+   ========================================================= */
+
+QLineEdit#campoBusca {
+    padding-left: 12px;
+    border-radius: 10px;
+    min-height: 34px;
+}
+
+QComboBox#seletorMes {
+    min-height: 34px;
+    border-radius: 10px;
+    font-family: "Segoe UI Semibold";
+    padding-left: 12px;
+}
+
+/* Seta do combo: área arredondada à direita, sem borda interna */
+QComboBox::drop-down {
+    border-top-right-radius: 9px;
+    border-bottom-right-radius: 9px;
+}
+
+/* Popup do combo: cantos arredondados e itens com respiro */
+QComboBox QAbstractItemView {
+    border-radius: 10px;
+    padding: 6px;
+}
+
+QComboBox QAbstractItemView::item {
+    min-height: 30px;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+QComboBox QAbstractItemView::item:hover {
+    background-color: #FFF4C2;
+}
+
+/* QDateEdit segue o mesmo padrão dos combos */
+QDateEdit,
+QDateTimeEdit {
+    border-radius: 10px;
+    min-height: 34px;
+}
+
+/* =========================================================
+   BOTÕES — estados que faltavam
+   ========================================================= */
+
+QPushButton#botaoPrimario:disabled {
+    background-color: #E5E7EB;
+    color: #9CA3AF;
+    border-color: #D1D5DB;
+}
+
+QPushButton#botaoSecundario:hover {
+    background-color: #FFEC8A;
+    border-color: #C9A900;
+}
+
+QPushButton#botaoSecundario:pressed {
+    background-color: #F5D90A;
+}
+
+QPushButton#botaoSecundario:disabled {
+    background-color: #E9EBEE;
+    color: #A0A4AC;
+    border-color: #D7DAE0;
+}
+
+QPushButton#botaoPerigo:pressed {
+    background-color: #A91F1F;
+}
+
+QPushButton#botaoPerigo:disabled {
+    background-color: #E5E7EB;
+    color: #9CA3AF;
+    border-color: #D1D5DB;
+}
+
+/* Botão fantasma ("Ver todos →"): só texto, sem fundo */
+QPushButton#botaoFantasma {
+    background-color: transparent;
+    color: #2563EB;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 10px;
+    min-height: 24px;
+    font-family: "Segoe UI Semibold";
+}
+
+QPushButton#botaoFantasma:hover {
+    background-color: #EFF6FF;
+    border-color: transparent;
+}
+
+QPushButton#botaoFantasma:pressed {
+    background-color: #DBEAFE;
+}
+
+QPushButton#botaoFantasma:disabled {
+    background-color: transparent;
+    color: #A0A4AC;
+    border-color: transparent;
+}
+
+/* =========================================================
+   TABELAS — cabeçalho limpo e pills de status
+   ========================================================= */
+
+QHeaderView::section {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+QLabel#statusPendente,
+QLabel#statusAtrasado,
+QLabel#statusPago {
+    font-family: "Segoe UI Semibold";
+    font-size: 9pt;
+    min-width: 78px;
+    padding: 5px 12px;
+    qproperty-alignment: AlignCenter;
+}
+
+/* =========================================================
+   SCROLLBAR FINA
+   ========================================================= */
+
+QScrollBar:vertical {
+    width: 8px;
+}
+
+QScrollBar::handle:vertical {
+    border-radius: 4px;
+}
+
+QScrollBar:horizontal {
+    height: 8px;
+}
+
+QScrollBar::handle:horizontal {
+    border-radius: 4px;
+}
 """
