@@ -377,22 +377,8 @@ class JanelaPrincipal(QMainWindow):
                     indice_atual
                 ].setChecked(True)
 
-            elif indice == 3:
-                self.pagina_matriculas.atualizar_tudo()
-                
-            elif indice == 4:
-                self.pagina_pagamentos.atualizar_tudo()
-                
-            elif indice == 5:
-                self.pagina_congelamentos.atualizar_tudo()
-            
-            elif indice == 6:
-                self.pagina_relatorios.atualizar_aba_atual()
-                
-            elif indice == 7:
-                self.pagina_usuarios.atualizar_tabela()
-                
-                
+            return
+
         self.paginas.setCurrentIndex(indice)
 
         if indice == 0:
@@ -403,7 +389,22 @@ class JanelaPrincipal(QMainWindow):
 
         elif indice == 2:
             self.pagina_planos.atualizar_tabela()
-            
+
+        elif indice == 3:
+            self.pagina_matriculas.atualizar_tudo()
+
+        elif indice == 4:
+            self.pagina_pagamentos.atualizar_tudo()
+
+        elif indice == 5:
+            self.pagina_congelamentos.atualizar_tudo()
+
+        elif indice == 6:
+            self.pagina_relatorios.atualizar_aba_atual()
+
+        elif indice == 7:
+            self.pagina_usuarios.atualizar_tabela()
+
     def nome_perfil(self):
         nomes = {
             "recepcao": "Recepção",

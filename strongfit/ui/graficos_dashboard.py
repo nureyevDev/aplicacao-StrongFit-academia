@@ -86,6 +86,13 @@ class CartaoGraficoReceita(QFrame):
         # o C++ apaga a série e o gráfico quebra (segfault) no
         # próximo ciclo de eventos. Ver atualizar().
         self._serie_inferior = None
+        # A área TAMBÉM fica guardada: é ela que é adicionada
+        # ao gráfico (e tem os eixos anexados), então é com ela
+        # que _reposicionar_rotulos_ponto() chama mapToPosition.
+        # A linha superior, sozinha, não tem eixos anexados e o
+        # mapToPosition com ela devolve o mesmo ponto degenerado
+        # para todos os pontos (rótulos empilhados no topo).
+        self._serie_area = None
         self._pontos = []
         self._rotulos_ponto = []
 
@@ -128,6 +135,45 @@ class CartaoGraficoReceita(QFrame):
             self._reposicionar_rotulos_ponto
         )
 
+        # Os eixos são criados UMA vez aqui e reutilizados em
+        # atualizar(): recriá-los a cada atualização deixava os
+        # rótulos antigos órfãos na cena (removeAxis não remove
+        # os itens de texto do eixo), e a cada refresh os rótulos
+        # do eixo apareciam duplicados (fantasma). Em atualizar()
+        # só mudam as categorias do eixo X e a faixa do eixo Y.
+        self._eixo_x = QBarCategoryAxis()
+        self._eixo_x.setLabelsColor(
+            QColor("#667085")
+        )
+        self._eixo_x.setGridLineVisible(False)
+
+        self._eixo_y = QValueAxis()
+        # Sem casas decimais e sem valores crus: "R$ 50000".
+        # O QtCharts não aplica separador de milhar no eixo; os
+        # valores exatos, formatados em pt-BR, estão nos rótulos
+        # dos pontos, acima da linha.
+        self._eixo_y.setLabelFormat(
+            "R$ %.0f"
+        )
+        self._eixo_y.setLabelsColor(
+            QColor("#667085")
+        )
+        self._eixo_y.setGridLineColor(
+            QColor("#E3E6EB")
+        )
+        self._eixo_y.setMinorGridLineVisible(
+            False
+        )
+
+        self.grafico.addAxis(
+            self._eixo_x,
+            Qt.AlignmentFlag.AlignBottom,
+        )
+        self.grafico.addAxis(
+            self._eixo_y,
+            Qt.AlignmentFlag.AlignLeft,
+        )
+
         self.visualizacao = QChartView(
             self.grafico
         )
@@ -164,13 +210,12 @@ class CartaoGraficoReceita(QFrame):
         # ela ainda aponta para as linhas superior e inferior.
         self.grafico.removeAllSeries()
 
-        for eixo in list(
-            self.grafico.axes()
-        ):
-            self.grafico.removeAxis(eixo)
-
+        # Os eixos NÃO são removidos nem recriados aqui: são os
+        # mesmos do __init__ (ver comentário lá). Só as séries
+        # e os rótulos dos pontos são refeitos.
         self._serie_linha = None
         self._serie_inferior = None
+        self._serie_area = None
 
         linha_superior = QLineSeries()
         linha_inferior = QLineSeries()
@@ -270,55 +315,29 @@ class CartaoGraficoReceita(QFrame):
             QColor("#18191E")
         )
 
+        self._serie_area = area
+
         self.grafico.addSeries(area)
 
-        eixo_x = QBarCategoryAxis()
-        eixo_x.append(categorias)
-        eixo_x.setLabelsColor(
-            QColor("#667085")
-        )
-        eixo_x.setGridLineVisible(False)
-
-        eixo_y = QValueAxis()
-        # Sem casas decimais e sem valores crus: "R$ 50000".
-        # O QtCharts não aplica separador de milhar no eixo; os
-        # valores exatos, formatados em pt-BR, estão nos rótulos
-        # dos pontos, acima da linha.
-        eixo_y.setLabelFormat(
-            "R$ %.0f"
-        )
-        eixo_y.setLabelsColor(
-            QColor("#667085")
-        )
-        eixo_y.setGridLineColor(
-            QColor("#E3E6EB")
-        )
-        eixo_y.setMinorGridLineVisible(
-            False
-        )
+        # Eixos reutilizados do __init__: só as categorias e a
+        # faixa mudam. A configuração (cores, formato, grades)
+        # é a mesma de antes.
+        self._eixo_x.clear()
+        self._eixo_x.append(categorias)
 
         limite_superior = max(
             maior_valor * 1.25,
             100,
         )
 
-        eixo_y.setRange(
+        self._eixo_y.setRange(
             0,
             limite_superior,
         )
-        eixo_y.setTickCount(6)
+        self._eixo_y.setTickCount(6)
 
-        self.grafico.addAxis(
-            eixo_x,
-            Qt.AlignmentFlag.AlignBottom,
-        )
-        self.grafico.addAxis(
-            eixo_y,
-            Qt.AlignmentFlag.AlignLeft,
-        )
-
-        area.attachAxis(eixo_x)
-        area.attachAxis(eixo_y)
+        area.attachAxis(self._eixo_x)
+        area.attachAxis(self._eixo_y)
 
         self._criar_rotulos_ponto()
         self._reposicionar_rotulos_ponto()
@@ -343,13 +362,17 @@ class CartaoGraficoReceita(QFrame):
             )
 
     def _reposicionar_rotulos_ponto(self, *_args):
-        if self._serie_linha is None:
+        if self._serie_area is None:
             return
 
         for rotulo, indice, total in self._rotulos_ponto:
+            # A área é a série adicionada ao gráfico e com os
+            # eixos anexados: só com ela o mapToPosition devolve
+            # a posição real de cada ponto. Com a linha superior
+            # (sem eixos) todos os pontos caíam no mesmo lugar.
             posicao = self.grafico.mapToPosition(
                 QPointF(indice, total),
-                self._serie_linha,
+                self._serie_area,
             )
             largura = rotulo.boundingRect().width()
             altura = rotulo.boundingRect().height()

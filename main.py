@@ -55,9 +55,6 @@ def carregar_fontes():
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
-
-    # A fonte precisa ser registrada ANTES de aplicar o
-    # tema, para o QSS já resolver "Google Sans".
     carregar_fontes()
     if "Google Sans" in QFontDatabase.families():
         app.setFont(QFont("Google Sans"))

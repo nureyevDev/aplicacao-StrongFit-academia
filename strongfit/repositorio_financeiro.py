@@ -243,6 +243,44 @@ def listar_pagamentos(
     ).fetchall()
 
 
+def obter_pagamento(
+    conexao,
+    pagamento_id,
+):
+    """Busca um pagamento pelo id, com os dados do recibo.
+
+    Retorna a mesma linha de ``listar_pagamentos`` (id,
+    aluno, cpf, plano, competencia, data_pagamento,
+    valor, forma_pagamento, observacao) ou ``None`` se
+    nao existir.
+    """
+    return conexao.execute(
+        """
+        SELECT
+            pag.id,
+            alu.nome AS aluno,
+            alu.cpf,
+            pla.nome AS plano,
+            men.competencia,
+            pag.data_pagamento,
+            pag.valor,
+            pag.forma_pagamento,
+            pag.observacao
+        FROM pagamento pag
+        JOIN mensalidade men
+            ON men.id = pag.mensalidade_id
+        JOIN matricula mat
+            ON mat.id = men.matricula_id
+        JOIN aluno alu
+            ON alu.id = mat.aluno_id
+        JOIN plano pla
+            ON pla.id = mat.plano_id
+        WHERE pag.id = ?
+        """,
+        (pagamento_id,),
+    ).fetchone()
+
+
 def atualizar_situacao_mensalidade(
     conexao,
     mensalidade_id,

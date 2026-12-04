@@ -1,9 +1,11 @@
-from PySide6.QtCore import QDateTime, Qt
+from PySide6.QtCore import QDateTime, Qt, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
     QDateTimeEdit,
     QDoubleSpinBox,
+    QFileDialog,
     QFormLayout,
     QFrame,
     QHBoxLayout,
@@ -22,6 +24,11 @@ from PySide6.QtWidgets import (
 
 from strongfit import repositorio_financeiro as repo
 from strongfit import servicos_financeiro
+from strongfit.recibo import (
+    gerar_recibo_pdf,
+    nome_arquivo_recibo,
+    pasta_padrao_recibos,
+)
 from strongfit.erros import RegraNegocioErro
 from strongfit.servicos_inadimplencia import atualizar_inadimplencia
 
@@ -537,6 +544,21 @@ class PaginaPagamentos(QWidget):
             self.campo_pesquisa_historico
         )
 
+        self.botao_recibo = QPushButton(
+            "Gerar recibo (PDF)"
+        )
+        self.botao_recibo.setObjectName(
+            "botaoSecundario"
+        )
+        self.botao_recibo.setEnabled(False)
+        self.botao_recibo.clicked.connect(
+            self.gerar_recibo_historico
+        )
+
+        topo.addWidget(
+            self.botao_recibo
+        )
+
         self.tabela_pagamentos = QTableWidget(
             0,
             8,
@@ -589,6 +611,10 @@ class PaginaPagamentos(QWidget):
 
         self.campo_pesquisa_historico.textChanged.connect(
             self.atualizar_historico
+        )
+
+        self.tabela_pagamentos.itemSelectionChanged.connect(
+            self.atualizar_botao_recibo
         )
 
         layout.addLayout(topo)
@@ -726,6 +752,8 @@ class PaginaPagamentos(QWidget):
                     ),
                 )
 
+        self.atualizar_botao_recibo()
+
     def selecionar_mensalidade(self):
         linha = (
             self.tabela_mensalidades
@@ -798,7 +826,7 @@ class PaginaPagamentos(QWidget):
             return
 
         try:
-            servicos_financeiro.registrar_pagamento(
+            pagamento_id = servicos_financeiro.registrar_pagamento(
                 self.conexao,
                 self.mensalidade_selecionada_id,
                 self.campo_valor.value(),
@@ -824,6 +852,116 @@ class PaginaPagamentos(QWidget):
 
         self.mensagem.setText(
             "Pagamento registrado com sucesso."
+        )
+
+        self.perguntar_recibo(pagamento_id)
+
+    def perguntar_recibo(self, pagamento_id):
+        """Pergunta se gera o recibo do pagamento novo."""
+        resposta = QMessageBox.question(
+            self,
+            "StrongFit Academia",
+            "Pagamento registrado com sucesso.\n"
+            "Deseja gerar o recibo em PDF?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes,
+        )
+
+        if resposta != QMessageBox.StandardButton.Yes:
+            return
+
+        self.gerar_recibo(pagamento_id)
+
+    def gerar_recibo(
+        self,
+        pagamento_id,
+        caminho_destino=None,
+    ):
+        """Gera o PDF do recibo e oferece abrir o arquivo."""
+        try:
+            caminho = gerar_recibo_pdf(
+                self.conexao,
+                pagamento_id,
+                caminho_destino=caminho_destino,
+            )
+        except ValueError as erro:
+            QMessageBox.warning(
+                self,
+                "StrongFit Academia",
+                str(erro),
+            )
+            return None
+        except OSError as erro:
+            QMessageBox.warning(
+                self,
+                "StrongFit Academia",
+                "Não foi possível salvar o recibo: "
+                f"{erro}",
+            )
+            return None
+
+        resposta = QMessageBox.question(
+            self,
+            "StrongFit Academia",
+            "Recibo salvo em:\n"
+            f"{caminho}\n\n"
+            "Deseja abrir o arquivo?",
+            QMessageBox.StandardButton.Yes
+            | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No,
+        )
+
+        if resposta == QMessageBox.StandardButton.Yes:
+            QDesktopServices.openUrl(
+                QUrl.fromLocalFile(str(caminho))
+            )
+
+        return caminho
+
+    def atualizar_botao_recibo(self):
+        """Habilita o botão de recibo só com seleção."""
+        self.botao_recibo.setEnabled(
+            self.tabela_pagamentos.currentRow() >= 0
+        )
+
+    def gerar_recibo_historico(self):
+        """Gera o recibo do pagamento selecionado."""
+        linha = self.tabela_pagamentos.currentRow()
+
+        if linha < 0:
+            QMessageBox.warning(
+                self,
+                "StrongFit Academia",
+                "Selecione um pagamento no histórico.",
+            )
+            return
+
+        pagamento_id = int(
+            self.tabela_pagamentos.item(
+                linha,
+                0,
+            ).text()
+        )
+
+        sugestao = str(
+            pasta_padrao_recibos(self.conexao)
+            / nome_arquivo_recibo(pagamento_id)
+        )
+
+        caminho, _filtro = QFileDialog.getSaveFileName(
+            self,
+            "Salvar recibo em PDF",
+            sugestao,
+            "Arquivo PDF (*.pdf)",
+        )
+
+        if not caminho:
+            return
+
+        self.gerar_recibo(
+            pagamento_id,
+            caminho_destino=caminho,
         )
 
     def limpar_selecao(self):

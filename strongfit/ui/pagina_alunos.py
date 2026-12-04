@@ -3,6 +3,7 @@ from PySide6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
     QDateEdit,
+    QFileDialog,
     QFormLayout,
     QFrame,
     QHBoxLayout,
@@ -27,6 +28,9 @@ from strongfit import repositorio_observacoes as repo_observacoes
 from strongfit import servicos_alunos
 from strongfit import servicos_observacoes
 from strongfit.erros import RegraNegocioErro
+from strongfit.importacao_alunos import (
+    importar_alunos_csv,
+)
 from strongfit.ui.seletores import (
     configurar_combo,
     configurar_data_edit,
@@ -602,6 +606,19 @@ class PaginaAlunos(QWidget):
         )
 
         layout.addLayout(botoes)
+
+        self.botao_importar = QPushButton(
+            "Importar planilha (CSV)"
+        )
+        self.botao_importar.setMinimumHeight(44)
+        self.botao_importar.clicked.connect(
+            self.importar_planilha
+        )
+
+        layout.addWidget(
+            self.botao_importar
+        )
+
         layout.addStretch()
         
         return frame
@@ -1033,6 +1050,72 @@ class PaginaAlunos(QWidget):
         self.atualizar_tabela()
 
         self.mensagem.setText(mensagem)
+
+    def importar_planilha(self):
+        caminho, _ = QFileDialog.getOpenFileName(
+            self,
+            "Importar alunos de planilha",
+            "",
+            "Arquivos CSV (*.csv)",
+        )
+
+        if not caminho:
+            return
+
+        try:
+            resumo = importar_alunos_csv(
+                self.conexao,
+                caminho,
+            )
+
+        except ValueError as erro:
+            QMessageBox.warning(
+                self,
+                "Importar planilha (CSV)",
+                str(erro),
+            )
+            return
+
+        self.atualizar_tabela()
+
+        importados = resumo["importados"]
+        total = resumo["total"]
+        erros = resumo["detalhes_erros"]
+
+        texto_resumo = (
+            "Importação concluída.\n\n"
+            f"Importados: {importados} de {total} "
+            f"aluno(s).\n"
+            f"Erros: {len(erros)}."
+        )
+
+        if erros:
+            texto_resumo += "\n\nErros por linha:"
+
+            for detalhe in erros[:10]:
+                nome = detalhe["nome"] or "(sem nome)"
+
+                texto_resumo += (
+                    f"\n- Linha {detalhe['linha']} "
+                    f"({nome}): {detalhe['erro']}"
+                )
+
+            if len(erros) > 10:
+                texto_resumo += (
+                    f"\n... e mais {len(erros) - 10} "
+                    "erro(s)."
+                )
+
+        QMessageBox.information(
+            self,
+            "Importar planilha (CSV)",
+            texto_resumo,
+        )
+
+        self.mensagem.setText(
+            f"Importação concluída: {importados} "
+            f"aluno(s) importado(s), {len(erros)} erro(s)."
+        )
 
     def atualizar_tabela(self):
         alunos = repo.listar_alunos(

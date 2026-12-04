@@ -376,6 +376,17 @@ class PaginaMatriculas(QWidget):
             max(indice, 0)
         )
 
+        if not alunos:
+            self.mensagem.setText(
+                "Nenhum aluno disponível para nova "
+                "matrícula — todos já possuem "
+                "matrícula ativa ou congelada."
+            )
+        else:
+            self.mensagem.setText(
+                "Selecione um aluno e um plano."
+            )
+
     def carregar_planos(self):
         planos = repo.listar_planos_ativos(
             self.conexao
