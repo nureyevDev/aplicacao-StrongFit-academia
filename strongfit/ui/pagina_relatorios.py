@@ -25,6 +25,8 @@ from PySide6.QtWidgets import (
 from strongfit import (
     repositorio_relatorios as repo,
 )
+from strongfit.backup import fazer_backup
+from strongfit.db import CAMINHO_BANCO
 from strongfit.servicos_inadimplencia import (
     atualizar_inadimplencia,
 )
@@ -117,6 +119,16 @@ class PaginaRelatorios(QWidget):
         )
         self.mensagem.setWordWrap(True)
 
+        self.botao_backup = QPushButton(
+            "Fazer backup agora"
+        )
+        self.botao_backup.setObjectName(
+            "botaoSecundario"
+        )
+        self.botao_backup.clicked.connect(
+            self.fazer_backup_agora
+        )
+
         self.botao_exportar = QPushButton(
             "Exportar aba atual para CSV"
         )
@@ -130,6 +142,9 @@ class PaginaRelatorios(QWidget):
         rodape.addWidget(
             self.mensagem,
             1,
+        )
+        rodape.addWidget(
+            self.botao_backup
         )
         rodape.addWidget(
             self.botao_exportar
@@ -1153,6 +1168,33 @@ class PaginaRelatorios(QWidget):
             (
                 "O relatório foi exportado "
                 "com sucesso."
+            ),
+        )
+
+    def fazer_backup_agora(self):
+        caminho, mensagem = fazer_backup(
+            CAMINHO_BANCO,
+            conexao=self.conexao,
+        )
+
+        self.mensagem.setText(
+            mensagem
+        )
+
+        if caminho is None:
+            QMessageBox.warning(
+                self,
+                "StrongFit Academia",
+                mensagem,
+            )
+            return
+
+        QMessageBox.information(
+            self,
+            "Backup concluído",
+            (
+                "Backup criado com sucesso.\n\n"
+                f"Arquivo:\n{caminho}"
             ),
         )
 

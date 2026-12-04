@@ -5,7 +5,9 @@ from PySide6.QtGui import QFont, QFontDatabase, QIcon
 from PySide6.QtWidgets import QApplication
 from strongfit.tema import ESTILO_GLOBAL
 
+from strongfit.backup import fazer_backup
 from strongfit.db import (
+    CAMINHO_BANCO,
     conectar,
     preparar_banco,
 )
@@ -19,6 +21,7 @@ from strongfit.ui.janela_login import (
 from strongfit.ui.janela_principal import (
     JanelaPrincipal,
 )
+
 
 _ARQUIVOS_FONTE = (
     "GoogleSans-Variable.ttf",
@@ -76,6 +79,19 @@ def main():
     conexao = conectar()
     preparar_banco(conexao)
     atualizar_inadimplencia(conexao)
+
+    try:
+        _caminho_backup, mensagem_backup = fazer_backup(
+            CAMINHO_BANCO,
+            conexao=conexao,
+        )
+        print("Backup automático:", mensagem_backup)
+    except Exception as erro:  # noqa: BLE001 - backup não pode travar o app
+        print(
+            "Backup automático falhou "
+            "(o app continua normalmente):",
+            erro,
+        )
 
     estado = {
         "login": None,
