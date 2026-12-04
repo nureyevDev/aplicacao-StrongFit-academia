@@ -1,3 +1,12 @@
+from pathlib import Path
+_PASTA_ASSETS = Path(__file__).resolve().parent.parent / "assets"
+_URL_SETA_CIMA = str(
+    _PASTA_ASSETS / "seta_cima.png"
+).replace("\\", "/")
+_URL_SETA_BAIXO = str(
+    _PASTA_ASSETS / "seta_baixo.png"
+).replace("\\", "/")
+
 ESTILO_GLOBAL = """
 /* =========================================================
    BASE DA APLICAÇÃO
@@ -33,7 +42,8 @@ QWidget#janelaLogin QLabel#logoLogin {
 QWidget#janelaLogin QLabel#subtituloLogin {
     background-color: transparent;
     color: #3F3F46;
-    font-family: "Segoe UI Medium";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 500;
     font-size: 10pt;
 }
 
@@ -42,7 +52,8 @@ QWidget#janelaLogin QLabel#rotuloCampo {
     color: #18181B;
     border: none;
     padding: 0 0 3px 0;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QWidget#janelaLogin QFrame#cartao {
@@ -80,7 +91,8 @@ QWidget#janelaLogin QPushButton#botaoEntrar {
     border-radius: 9px;
     padding: 10px 16px;
     min-height: 34px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QWidget#janelaLogin QPushButton#botaoEntrar:hover {
@@ -110,7 +122,7 @@ QWidget#janelaLogin QLabel#mensagem {
 
 QWidget {
     color: #18181B;
-    font-family: "Segoe UI";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
     font-size: 10pt;
 }
 
@@ -138,7 +150,8 @@ QLabel#logoLateral {
 QLabel#descricaoSistema {
     color: #27272A;
     font-size: 9pt;
-    font-family: "Segoe UI Medium";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 500;
     padding-bottom: 10px;
 }
 
@@ -150,7 +163,8 @@ QPushButton[menu="true"] {
     padding: 12px 15px;
     min-height: 28px;
     text-align: left;
-    font-family: "Segoe UI Medium";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 500;
     font-size: 10pt;
 }
 
@@ -161,7 +175,8 @@ QPushButton[menu="true"]:hover {
 QPushButton[menu="true"]:checked {
     background-color: #18181B;
     color: #F8C719;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QPushButton[menu="true"]:disabled {
@@ -176,7 +191,8 @@ QLabel#usuarioLogado {
     border-top: 1px solid rgba(24, 24, 27, 0.16);
     border-radius: 0;
     padding: 14px 5px 8px 5px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QPushButton#botaoMinhaSenha {
@@ -186,7 +202,8 @@ QPushButton#botaoMinhaSenha {
     border-radius: 9px;
     padding: 9px 14px;
     min-height: 30px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QPushButton#botaoMinhaSenha:hover {
@@ -200,7 +217,8 @@ QPushButton#botaoSair {
     border-radius: 9px;
     padding: 9px 14px;
     min-height: 30px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QPushButton#botaoSair:hover {
@@ -224,7 +242,8 @@ QLabel#versao {
 
 QLabel#tituloPagina {
     color: #111318;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 23pt;
 }
 
@@ -235,7 +254,8 @@ QLabel#subtituloPagina {
 
 QLabel#tituloSecao {
     color: #18181B;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 12pt;
 }
 
@@ -270,7 +290,8 @@ QFrame#cartaoIndicador:hover {
 
 QLabel#valorIndicador {
     color: #15171C;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 22pt;
 }
 
@@ -281,13 +302,15 @@ QLabel#rotuloIndicador {
 
 QLabel#variacaoPositiva {
     color: #139C50;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 9pt;
 }
 
 QLabel#variacaoNegativa {
     color: #DC2626;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 9pt;
 }
 
@@ -295,7 +318,8 @@ QLabel#iconeIndicador {
     background-color: #FFF4C2;
     color: #C78F00;
     border-radius: 20px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 15pt;
     min-width: 40px;
     min-height: 40px;
@@ -361,38 +385,98 @@ QComboBox {
     padding-right: 32px;
 }
 
-QComboBox::drop-down {
-    width: 30px;
-    border: none;
-    border-left: 1px solid #E3E6EB;
-    background-color: #F5F6F8;
-    border-top-right-radius: 8px;
-    border-bottom-right-radius: 8px;
-}
-
-QComboBox::drop-down:hover {
-    background-color: #ECEEF1;
-}
+/* IMPORTANTE: nao estilizar QComboBox::drop-down nem
+   QDateEdit::drop-down. Ao estilizar ::drop-down, o Qt
+   deixa de desenhar a seta nativa e o botao fica um
+   retangulo cinza vazio (bug visto na Gestao de alunos).
+   Sem regra para ::drop-down, o estilo Fusion desenha a
+   seta normalmente. O mesmo vale para o botao do
+   calendario do QDateEdit/QDateTimeEdit. */
 
 QComboBox QAbstractItemView {
     background-color: #FFFFFF;
     color: #18181B;
     border: 1px solid #D7DAE0;
-    border-radius: 7px;
-    padding: 4px;
+    border-radius: 0px;
+    padding: 0px;
     outline: none;
-    selection-background-color: #FFF0A3;
+    selection-background-color: #F8C719;
     selection-color: #18181B;
 }
 
-QDateEdit::drop-down,
-QDateTimeEdit::drop-down {
-    width: 30px;
+/* O respiro fica nos itens, nao na lista: padding na
+   QAbstractItemView deixava aparecer o fundo do frame
+   do popup como uma borda escura e grossa em volta da
+   lista (bug visto no Windows). Sem padding e sem
+   border-radius na lista, o popup e um retangulo
+   branco limpo com borda fina. */
+QComboBox QAbstractItemView::item {
+    min-height: 32px;
+    padding: 8px 12px;
     border: none;
-    border-left: 1px solid #E3E6EB;
-    background-color: #F5F6F8;
 }
 
+QComboBox QAbstractItemView::item:hover {
+    background-color: #FFF4C2;
+}
+
+QComboBox QAbstractItemView::item:selected {
+    background-color: #F8C719;
+    color: #18181B;
+}
+
+/* =========================================================
+   CALENDARIO (popup do QDateEdit / QDateTimeEdit)
+   ========================================================= */
+
+QCalendarWidget QWidget#qt_calendar_navigationbar {
+    background-color: #F8C719;
+}
+
+QCalendarWidget QToolButton {
+    background-color: transparent;
+    color: #18181B;
+    border: none;
+    border-radius: 6px;
+    min-height: 28px;
+    padding: 4px 8px;
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
+}
+
+QCalendarWidget QToolButton:hover {
+    background-color: #E5B710;
+}
+
+QCalendarWidget QToolButton:pressed {
+    background-color: #D9A900;
+}
+
+QCalendarWidget QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #18181B;
+    outline: none;
+    selection-background-color: #F8C719;
+    selection-color: #18181B;
+}
+
+QCalendarWidget QAbstractItemView:disabled {
+    color: #A0A4AC;
+}
+
+QCalendarWidget QAbstractItemView::item:hover {
+    background-color: #FFF4C2;
+}
+
+/* Setas dos spinboxes: ao estilizar ::up-button /
+   ::down-button, o Qt deixa de desenhar as setas
+   nativas. Por isso as setas sao imagens explicitas
+   (::up-arrow / ::down-arrow, em assets/). Sem a
+   imagem, os botoes ficam dois retangulos cinzas
+   vazios (bug visto na Gestao de planos). O campo
+   em si tem borda e raio no bloco de campos acima;
+   borda/raio no QSpinBox tambem apagam as setas
+   nativas, por isso elas so existem como imagem. */
 QAbstractSpinBox::up-button,
 QAbstractSpinBox::down-button {
     width: 25px;
@@ -404,6 +488,18 @@ QAbstractSpinBox::down-button {
 QAbstractSpinBox::up-button:hover,
 QAbstractSpinBox::down-button:hover {
     background-color: #E5E7EB;
+}
+
+QAbstractSpinBox::up-arrow {
+    image: url("__URL_SETA_CIMA__");
+    width: 12px;
+    height: 8px;
+}
+
+QAbstractSpinBox::down-arrow {
+    image: url("__URL_SETA_BAIXO__");
+    width: 12px;
+    height: 8px;
 }
 
 
@@ -418,7 +514,8 @@ QPushButton {
     border-radius: 9px;
     padding: 9px 15px;
     min-height: 29px;
-    font-family: "Segoe UI Medium";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 500;
 }
 
 QPushButton:hover {
@@ -440,7 +537,8 @@ QPushButton#botaoPrimario {
     background-color: #18191E;
     color: #FFFFFF;
     border: 1px solid #18191E;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QPushButton#botaoPrimario:hover {
@@ -455,7 +553,8 @@ QPushButton#botaoPerigo {
     background-color: #D62F2F;
     color: #FFFFFF;
     border: 1px solid #BC2222;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QPushButton#botaoPerigo:hover {
@@ -531,7 +630,8 @@ QHeaderView::section {
     border-bottom: 1px solid #E3E6EB;
     border-right: 1px solid #E9EBEE;
     padding: 10px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QTableCornerButton::section {
@@ -559,7 +659,8 @@ QTabBar::tab {
     border-top-right-radius: 8px;
     padding: 10px 17px;
     min-width: 125px;
-    font-family: "Segoe UI Medium";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 500;
 }
 
 QTabBar::tab:hover {
@@ -569,7 +670,8 @@ QTabBar::tab:hover {
 QTabBar::tab:selected {
     background-color: #18191E;
     color: #F8C719;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 
@@ -700,7 +802,8 @@ QLabel#subtituloGrafico {
 QLabel#totalDonut {
     background-color: transparent;
     color: #15171C;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 20pt;
     qproperty-alignment: AlignCenter;
 }
@@ -722,14 +825,16 @@ QLabel#legendaNome {
 
 QLabel#legendaQuantidade {
     color: #18181B;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 10pt;
 }
 
 /* Variação neutra dos KPI cards ("sem base anterior", "0%") */
 QLabel#variacaoNeutra {
     color: #667085;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 9pt;
 }
 
@@ -789,26 +894,16 @@ QLineEdit#campoBusca {
 QComboBox#seletorMes {
     min-height: 34px;
     border-radius: 10px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     padding-left: 12px;
 }
 
-/* Seta do combo: área arredondada à direita, sem borda interna */
-QComboBox::drop-down {
-    border-top-right-radius: 9px;
-    border-bottom-right-radius: 9px;
-}
-
-/* Popup do combo: cantos arredondados e itens com respiro */
-QComboBox QAbstractItemView {
-    border-radius: 10px;
-    padding: 6px;
-}
-
+/* Popup do combo: sem cantos arredondados nem padding na
+   lista (ver regra acima) — o respiro fica nos itens. */
 QComboBox QAbstractItemView::item {
-    min-height: 30px;
-    padding: 6px 10px;
-    border-radius: 6px;
+    min-height: 32px;
+    padding: 8px 12px;
 }
 
 QComboBox QAbstractItemView::item:hover {
@@ -865,7 +960,8 @@ QPushButton#botaoFantasma {
     border-radius: 8px;
     padding: 6px 10px;
     min-height: 24px;
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
 }
 
 QPushButton#botaoFantasma:hover {
@@ -896,7 +992,8 @@ QHeaderView::section {
 QLabel#statusPendente,
 QLabel#statusAtrasado,
 QLabel#statusPago {
-    font-family: "Segoe UI Semibold";
+    font-family: "Google Sans", "Segoe UI", sans-serif;
+    font-weight: 700;
     font-size: 9pt;
     min-width: 78px;
     padding: 5px 12px;
@@ -922,4 +1019,8 @@ QScrollBar:horizontal {
 QScrollBar::handle:horizontal {
     border-radius: 4px;
 }
-"""
+""".replace(
+    "__URL_SETA_CIMA__", _URL_SETA_CIMA
+).replace(
+    "__URL_SETA_BAIXO__", _URL_SETA_BAIXO
+)

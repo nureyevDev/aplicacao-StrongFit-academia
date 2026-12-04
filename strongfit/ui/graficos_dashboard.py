@@ -1,6 +1,6 @@
 from datetime import date
 
-from PySide6.QtCore import QPointF, Qt
+from PySide6.QtCore import QMargins, QPointF, Qt
 from PySide6.QtGui import (
     QColor,
     QFont,
@@ -46,12 +46,14 @@ MESES = {
 
 
 def formatar_moeda_curta(valor):
+    """"R$ 38.600": sem centavos, com separador de milhar pt-BR."""
     numero = float(valor or 0)
     formatado = f"{numero:,.0f}".replace(",", ".")
     return f"R$ {formatado}"
 
 
 def _competencias_ultimos_meses(limite, fim_competencia=None):
+    """Lista de competências ("YYYY-MM") terminando em fim_competencia."""
     if fim_competencia:
         ano, mes = str(fim_competencia)[:7].split("-")
         ano, mes = int(ano), int(mes)
@@ -78,6 +80,12 @@ class CartaoGraficoReceita(QFrame):
         self.setMinimumHeight(390)
 
         self._serie_linha = None
+        # A série inferior TAMBÉM precisa ficar guardada: o
+        # QAreaSeries não mantém vivas as QLineSeries superior
+        # e inferior no PySide6 — se a referência Python morrer,
+        # o C++ apaga a série e o gráfico quebra (segfault) no
+        # próximo ciclo de eventos. Ver atualizar().
+        self._serie_inferior = None
         self._pontos = []
         self._rotulos_ponto = []
 
@@ -113,7 +121,7 @@ class CartaoGraficoReceita(QFrame):
             False
         )
         self.grafico.setMargins(
-            (0, 10, 0, 0)
+            QMargins(0, 10, 0, 0)
         )
 
         self.grafico.plotAreaChanged.connect(
@@ -138,22 +146,31 @@ class CartaoGraficoReceita(QFrame):
         )
 
     def atualizar(self, linhas):
-        for rotulo in self._rotulos_ponto:
+        # _rotulos_ponto guarda tuplas (rotulo, indice, total):
+        # é preciso desempacotar antes de chamar .scene().
+        # QGraphicsSimpleTextItem não é QObject e não tem
+        # deleteLater(): basta remover da cena e soltar a
+        # referência — o Python recolhe o objeto.
+        for rotulo, _indice, _total in self._rotulos_ponto:
             cena = rotulo.scene()
             if cena is not None:
                 cena.removeItem(rotulo)
-            rotulo.deleteLater()
 
         self._rotulos_ponto = []
         self._pontos = []
-        self._serie_linha = None
 
+        # Primeiro remove as séries antigas do gráfico e só
+        # depois solta as referências: enquanto a área existir,
+        # ela ainda aponta para as linhas superior e inferior.
         self.grafico.removeAllSeries()
 
         for eixo in list(
             self.grafico.axes()
         ):
             self.grafico.removeAxis(eixo)
+
+        self._serie_linha = None
+        self._serie_inferior = None
 
         linha_superior = QLineSeries()
         linha_inferior = QLineSeries()
@@ -167,6 +184,8 @@ class CartaoGraficoReceita(QFrame):
         linha_superior.setPointsVisible(
             True
         )
+        # Sem rótulos automáticos: o Qt imprimiria "R$ 38600.0".
+        # Os rótulos formatados são desenhados em _criar_rotulos_ponto.
         linha_superior.setPointLabelsVisible(
             False
         )
@@ -232,6 +251,7 @@ class CartaoGraficoReceita(QFrame):
             self._pontos.append((0, 0.0))
 
         self._serie_linha = linha_superior
+        self._serie_inferior = linha_inferior
 
         area = QAreaSeries(
             linha_superior,
@@ -260,6 +280,10 @@ class CartaoGraficoReceita(QFrame):
         eixo_x.setGridLineVisible(False)
 
         eixo_y = QValueAxis()
+        # Sem casas decimais e sem valores crus: "R$ 50000".
+        # O QtCharts não aplica separador de milhar no eixo; os
+        # valores exatos, formatados em pt-BR, estão nos rótulos
+        # dos pontos, acima da linha.
         eixo_y.setLabelFormat(
             "R$ %.0f"
         )
@@ -621,6 +645,13 @@ class CartaoGraficoPlanos(QFrame):
 
 
 class CartaoGraficoMovimentacao(QFrame):
+    """Barras agrupadas: novas matrículas x encerramentos.
+
+    Últimos 3 meses. Amarelo #F8C719 para novas, preto #18191E
+    para encerradas, rótulos de valor fora da barra e legenda
+    embaixo do gráfico.
+    """
+
     def __init__(self):
         super().__init__()
 
@@ -658,7 +689,7 @@ class CartaoGraficoMovimentacao(QFrame):
             False
         )
         self.grafico.setMargins(
-            (0, 10, 0, 0)
+            QMargins(0, 10, 0, 0)
         )
 
         self.grafico.legend().setVisible(True)
@@ -743,6 +774,14 @@ class CartaoGraficoMovimentacao(QFrame):
         conjunto_novas.setBorderColor(
             QColor("#F8C719")
         )
+        # A fonte/cor dos rótulos de valor é do QBarSet,
+        # não da série: QBarSeries não tem esse método.
+        conjunto_novas.setLabelFont(
+            QFont("Segoe UI", 9)
+        )
+        conjunto_novas.setLabelColor(
+            QColor("#18191E")
+        )
         conjunto_novas.append(valores_novas)
 
         conjunto_encerradas = QBarSet("Encerramentos")
@@ -750,6 +789,12 @@ class CartaoGraficoMovimentacao(QFrame):
             QColor("#18191E")
         )
         conjunto_encerradas.setBorderColor(
+            QColor("#18191E")
+        )
+        conjunto_encerradas.setLabelFont(
+            QFont("Segoe UI", 9)
+        )
+        conjunto_encerradas.setLabelColor(
             QColor("#18191E")
         )
         conjunto_encerradas.append(valores_encerradas)
@@ -764,8 +809,6 @@ class CartaoGraficoMovimentacao(QFrame):
             .LabelsOutsideEnd
         )
         serie.setLabelsFormat("@value")
-        serie.setLabelsFont(QFont("Segoe UI", 9))
-        serie.setLabelsColor(QColor("#18191E"))
 
         self.grafico.addSeries(serie)
 
