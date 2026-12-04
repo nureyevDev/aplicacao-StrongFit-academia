@@ -251,7 +251,7 @@ class JanelaLogin(QWidget):
             QWidget {
                 background-color: #f5f6f8;
                 color: #18181b;
-                font-family: "Segoe UI";
+                font-family: "Google Sans", "Segoe UI", sans-serif;
                 font-size: 10pt;
             }
 
@@ -276,7 +276,8 @@ class JanelaLogin(QWidget):
                 color: #18181b;
                 border: none;
                 padding: 0 0 3px 0;
-                font-family: "Segoe UI Semibold";
+                font-family: "Google Sans", "Segoe UI", sans-serif;
+                font-weight: 700;
                 font-size: 10pt;
             }
 
@@ -339,7 +340,8 @@ class JanelaLogin(QWidget):
                 border-radius: 8px;
                 padding: 9px 16px;
                 min-height: 34px;
-                font-family: "Segoe UI Semibold";
+                font-family: "Google Sans", "Segoe UI", sans-serif;
+                font-weight: 700;
                 font-size: 10pt;
             }
 
@@ -367,7 +369,8 @@ class JanelaLogin(QWidget):
                 border: 1px solid #f3d049;
                 border-radius: 8px;
                 padding: 10px;
-                font-family: "Segoe UI Medium";
+                font-family: "Google Sans", "Segoe UI", sans-serif;
+                font-weight: 500;
             }
 
             QToolTip {

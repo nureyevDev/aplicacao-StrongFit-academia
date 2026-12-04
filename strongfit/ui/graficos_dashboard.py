@@ -328,7 +328,7 @@ class CartaoGraficoReceita(QFrame):
         if cena is None:
             return
 
-        fonte = QFont("Segoe UI", 9)
+        fonte = QFont("Google Sans", 9)
         fonte.setBold(True)
 
         for indice, total in self._pontos:
@@ -700,7 +700,7 @@ class CartaoGraficoMovimentacao(QFrame):
             QColor("#344054")
         )
         self.grafico.legend().setFont(
-            QFont("Segoe UI", 9)
+            QFont("Google Sans", 9)
         )
 
         self.visualizacao = QChartView(
@@ -777,7 +777,7 @@ class CartaoGraficoMovimentacao(QFrame):
         # A fonte/cor dos rótulos de valor é do QBarSet,
         # não da série: QBarSeries não tem esse método.
         conjunto_novas.setLabelFont(
-            QFont("Segoe UI", 9)
+            QFont("Google Sans", 9)
         )
         conjunto_novas.setLabelColor(
             QColor("#18191E")
@@ -792,7 +792,7 @@ class CartaoGraficoMovimentacao(QFrame):
             QColor("#18191E")
         )
         conjunto_encerradas.setLabelFont(
-            QFont("Segoe UI", 9)
+            QFont("Google Sans", 9)
         )
         conjunto_encerradas.setLabelColor(
             QColor("#18191E")

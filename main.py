@@ -1,6 +1,7 @@
 import sys
+from pathlib import Path
 
-from PySide6.QtGui import QIcon
+from PySide6.QtGui import QFont, QFontDatabase, QIcon
 from PySide6.QtWidgets import QApplication
 from strongfit.tema import ESTILO_GLOBAL
 
@@ -19,11 +20,45 @@ from strongfit.ui.janela_principal import (
     JanelaPrincipal,
 )
 
+_ARQUIVOS_FONTE = (
+    "GoogleSans-Variable.ttf",
+    "GoogleSans-Italic-Variable.ttf",
+)
+
+
+def _pasta_base():
+    # No executável PyInstaller (one-dir), os arquivos ficam
+    # ao lado do .exe; em desenvolvimento, ficam na pasta
+    # do main.py.
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent
+
+
+def carregar_fontes():
+    """Registra a Google Sans se os arquivos existirem.
+
+    Falha silenciosa: sem os arquivos em assets/fonts/, o
+    app continua abrindo normalmente com a fonte de
+    fallback do tema (Segoe UI). Não quebra sem a fonte.
+    """
+    pasta_fonts = _pasta_base() / "assets" / "fonts"
+    for nome in _ARQUIVOS_FONTE:
+        caminho = pasta_fonts / nome
+        if caminho.is_file():
+            QFontDatabase.addApplicationFont(str(caminho))
+
 
 def main():
     app = QApplication(sys.argv)
     app.setStyle("Fusion")
-    
+
+    # A fonte precisa ser registrada ANTES de aplicar o
+    # tema, para o QSS já resolver "Google Sans".
+    carregar_fontes()
+    if "Google Sans" in QFontDatabase.families():
+        app.setFont(QFont("Google Sans"))
+
     app.setStyleSheet(
         ESTILO_GLOBAL
     )
