@@ -1,0 +1,421 @@
+﻿nome;cpf;data_nascimento;telefone;email;endereco;situacao
+Andre Costa Santos;25186497579;12/10/1981;(85) 99313-4517;andre.costa.santos56@exemplo.com;Av. Santos Dumont, 381;ativo
+Samuel Souza;98607863608;19/01/1998;(85) 97499-1812;;Rua 24 de Maio, 1196;ativo
+Samuel Carvalho;34404015764;04/10/1998;(85) 94078-7101;samuel.carvalho92@exemplo.com;Rua das Flores, 853;ativo
+Andre Nunes;;10/04/2005;(85) 93945-4999;andre.nunes39@exemplo.com;Av. Dom Luis, 1848;ativo
+Heitor Freitas Gomes;;02/11/1982;(85) 96140-6572;heitor.freitas.gomes77@exemplo.com;Av. Washington Soares, 291;ativo
+Lucas Oliveira Carvalho;90088808577;22/08/1989;(85) 97320-6685;lucas.oliveira.carvalho60@exemplo.com;Av. Bezerra de Menezes, 2032;ativo
+Igor Ferreira Mendes;31820930535;15/07/1997;(85) 95552-3243;;;ativo
+Caio Rocha;19238134973;06/03/1987;(85) 94822-1197;caio.rocha76@exemplo.com;Rua Major Facundo, 26;ativo
+Yasmin Teixeira Costa;;22/12/1981;(85) 98481-7428;yasmin.teixeira.costa51@exemplo.com;Rua Solon Pinheiro, 264;ativo
+Ivan Pereira Moreira;23110712413;01/10/1984;(85) 99791-2662;;Av. Bezerra de Menezes, 861;ativo
+Rafael Martins;24921366930;04/08/1994;(85) 98870-8927;rafael.martins19@exemplo.com;Av. Dom Luis, 1094;ativo
+Olivia Silva Freitas;28733584181;23/09/1980;(85) 99652-5883;;;ativo
+Daniela Pereira Ferreira;85301910948;25/09/1990;(85) 94654-4197;;;ativo
+Olivia Mendes Silva;14250315046;26/05/1995;(85) 95246-4172;olivia.mendes.silva45@exemplo.com;Av. Dom Luis, 1503;ativo
+Lucas Almeida Mendes;95471173493;27/01/1995;(85) 96636-2389;;Rua Solon Pinheiro, 826;ativo
+Beatriz Oliveira;71829655550;13/12/1982;(85) 93602-3785;;Av. Washington Soares, 608;ativo
+Lucas Martins Cardoso;10562571390;01/12/2000;(85) 92683-9627;;Av. Santos Dumont, 874;ativo
+Nicolas Ferreira;45759851778;18/07/2006;(85) 93147-1997;;Av. Washington Soares, 2399;ativo
+Nicolas Costa;80967920409;01/08/2004;(85) 94000-1064;;Rua 24 de Maio, 1949;ativo
+Diego Gomes;85293896375;16/02/1997;(85) 91930-5071;diego.gomes6@exemplo.com;Av. Washington Soares, 2310;ativo
+Elisa Nunes Freitas;;07/12/1988;(85) 98411-9325;elisa.nunes.freitas62@exemplo.com;Av. Santos Dumont, 2153;inadimplente
+Rafael Cardoso;29101988285;14/02/1992;(85) 98243-6177;rafael.cardoso31@exemplo.com;Av. Santos Dumont, 1250;ativo
+Julia Martins Costa;74285115359;08/12/1983;(85) 97525-8983;julia.martins.costa86@exemplo.com;;ativo
+Nicolas Rocha Almeida;54481321845;03/12/1991;(85) 91319-6537;nicolas.rocha.almeida57@exemplo.com;Rua Solon Pinheiro, 1367;ativo
+Elisa Souza;43450764624;04/02/1988;(85) 95455-1648;;Rua 24 de Maio, 1739;ativo
+Rafael Rocha Freitas;76875195980;23/06/1982;(85) 95572-1942;;Av. Bezerra de Menezes, 1111;congelado
+Rafael Oliveira;19545169643;09/02/1994;(85) 91189-6556;;Rua Major Facundo, 539;ativo
+Heitor Pereira Pereira;97239343084;10/09/2004;(85) 94372-5750;heitor.pereira.pereira87@exemplo.com;Av. Dom Luis, 84;inativo
+Bruno Freitas;79533186185;16/04/1994;(85) 92741-8080;bruno.freitas70@exemplo.com;;ativo
+Nina Ferreira Costa;10557566591;03/11/2003;(85) 95187-8057;nina.ferreira.costa11@exemplo.com;Rua Solon Pinheiro, 2082;ativo
+Paula Carvalho Pereira;45036337188;15/01/1988;(85) 96966-6389;;Av. Santos Dumont, 151;inativo
+Caio Pereira Rocha;74784816650;09/09/2000;(85) 94292-5066;caio.pereira.rocha1@exemplo.com;Av. Bezerra de Menezes, 599;ativo
+Bruno Carvalho Ferreira;87672261806;17/03/2001;(85) 97381-6343;;Rua Major Facundo, 602;ativo
+Nicolas Dias;82207930427;05/09/2004;(85) 99263-1263;;Av. Santos Dumont, 358;ativo
+Daniela Souza Nunes;16693823554;21/01/2000;(85) 99707-5006;daniela.souza.nunes1@exemplo.com;Av. Bezerra de Menezes, 2070;inadimplente
+Olivia Oliveira;46394944806;26/02/1988;(85) 94846-4362;olivia.oliveira84@exemplo.com;;ativo
+Lucas Carvalho;98549229151;21/04/1982;(85) 93415-6435;lucas.carvalho96@exemplo.com;Rua 24 de Maio, 61;ativo
+Gabriela Almeida;50873209577;15/08/1994;(85) 92941-9996;gabriela.almeida11@exemplo.com;;ativo
+Nicolas Nunes;37431304786;07/02/1998;(85) 92479-3322;;Av. Dom Luis, 553;ativo
+Sara Souza;75418294463;16/07/1980;(85) 93606-1058;;Rua Solon Pinheiro, 1246;ativo
+Eduardo Gomes Gomes;52957152132;25/06/2006;(85) 97525-2966;;Rua das Flores, 1197;ativo
+Eduardo Teixeira Dias;47605257880;28/01/1988;(85) 92666-1845;;Rua 24 de Maio, 1031;inativo
+Andre Almeida;;13/09/1997;(85) 94333-2320;andre.almeida94@exemplo.com;Rua 24 de Maio, 1182;ativo
+Renata Costa Dias;50130726373;10/05/2003;(85) 95262-7655;renata.costa.dias39@exemplo.com;Rua Solon Pinheiro, 500;ativo
+Nina Freitas;85149368264;08/08/1990;(85) 98372-8002;nina.freitas25@exemplo.com;Rua 24 de Maio, 1410;ativo
+Daniela Ribeiro;69573839939;13/07/2003;(85) 99587-4440;daniela.ribeiro44@exemplo.com;Av. Washington Soares, 1146;ativo
+Nicolas Freitas;19517489246;09/04/1992;(85) 97549-8304;nicolas.freitas40@exemplo.com;;inadimplente
+Carla Dias;76946413270;01/02/1992;(85) 99648-8670;;Av. Bezerra de Menezes, 926;ativo
+Gabriela Nunes Santos;40604441338;19/01/2000;(85) 95977-3096;gabriela.nunes.santos68@exemplo.com;Av. Bezerra de Menezes, 417;ativo
+Tatiana Almeida Ferreira;94999495293;01/01/1997;(85) 95940-8547;tatiana.almeida.ferreira41@exemplo.com;Av. Santos Dumont, 1956;ativo
+Bruno Dias;15615230922;01/04/1995;(85) 97881-2328;bruno.dias86@exemplo.com;Av. Dom Luis, 938;ativo
+Gustavo Martins;10850745597;26/05/2003;(85) 99271-2104;gustavo.martins26@exemplo.com;Av. Santos Dumont, 955;ativo
+Tiago Souza;;06/04/1995;(85) 97832-1924;;Rua Solon Pinheiro, 232;ativo
+Julia Dias Santos;62330331762;15/12/1990;(85) 92854-2300;;Rua 24 de Maio, 2159;ativo
+Eduardo Martins;33375080989;04/01/1982;(85) 95584-2323;eduardo.martins16@exemplo.com;Av. Santos Dumont, 1567;ativo
+Helena Oliveira Mendes;58085233345;18/08/1986;(85) 96297-6967;;Rua Solon Pinheiro, 1025;ativo
+Carla Rocha Oliveira;44626043078;07/12/1982;(85) 96555-6946;carla.rocha.oliveira79@exemplo.com;Av. Dom Luis, 1138;ativo
+Vinicius Oliveira Ferreira;74885193504;23/08/2004;(85) 97332-5113;;;ativo
+Ana Carvalho;30499060201;20/04/1990;(85) 96235-8549;ana.carvalho77@exemplo.com;Av. Santos Dumont, 1614;ativo
+Elisa Santos Cardoso;32873957965;14/02/1982;(85) 95339-2377;elisa.santos.cardoso54@exemplo.com;Av. Washington Soares, 719;ativo
+Yasmin Ferreira;52266219889;10/05/1998;(85) 95385-7110;yasmin.ferreira34@exemplo.com;Av. Santos Dumont, 770;ativo
+Tatiana Almeida Rocha;;17/04/2000;(85) 92647-8600;;Av. Washington Soares, 956;ativo
+Carla Carvalho Santos;92418589237;27/10/1986;(85) 92230-7098;carla.carvalho.santos23@exemplo.com;Rua Major Facundo, 35;ativo
+Yasmin Martins Martins;28640229197;02/04/1988;(85) 91626-4333;;;ativo
+Yasmin Carvalho Santos;77840216035;18/08/1982;(85) 97687-2661;;Rua 24 de Maio, 2197;ativo
+Sara Dias;51522931822;14/01/1989;(85) 96852-7784;sara.dias99@exemplo.com;;ativo
+Fernanda Almeida;66507024439;04/02/1992;(85) 96975-8551;;Rua das Flores, 2269;ativo
+Fernanda Oliveira;61227052292;24/09/1985;(85) 93390-6700;fernanda.oliveira67@exemplo.com;Av. Bezerra de Menezes, 455;ativo
+Mario Carvalho Santos;55023010388;02/10/2000;(85) 97355-2413;;Rua 24 de Maio, 919;ativo
+Mario Mendes Almeida;61718761712;17/03/1992;(85) 96885-3016;mario.mendes.almeida93@exemplo.com;;ativo
+Carla Gomes Moreira;84971804480;28/11/2004;(85) 96017-7882;carla.gomes.moreira32@exemplo.com;Av. Dom Luis, 1840;ativo
+Ana Moreira;42063103969;15/10/2004;(85) 98508-3942;;Av. Bezerra de Menezes, 536;ativo
+Ivan Freitas;14470059348;21/03/1982;(85) 96140-9380;ivan.freitas97@exemplo.com;Rua Solon Pinheiro, 567;ativo
+Yasmin Souza Mendes;34889231867;22/12/1987;(85) 92073-6749;yasmin.souza.mendes33@exemplo.com;Rua Major Facundo, 1879;ativo
+Lucas Almeida;81364602098;08/06/1991;(85) 91603-4259;lucas.almeida21@exemplo.com;Rua Major Facundo, 1352;inadimplente
+Rafael Souza;;28/06/1994;(85) 99543-2713;rafael.souza69@exemplo.com;Rua Solon Pinheiro, 1531;ativo
+Samuel Costa Oliveira;41964356209;06/10/2003;(85) 91791-5855;;Av. Dom Luis, 17;ativo
+Tiago Moreira;80513428594;12/01/1984;(85) 99001-4723;tiago.moreira6@exemplo.com;Rua das Flores, 2332;ativo
+Caio Cardoso Teixeira;88602862142;05/04/1991;(85) 98780-3598;caio.cardoso.teixeira32@exemplo.com;Av. Washington Soares, 402;ativo
+Sara Rocha;14153814915;02/11/2006;(85) 96739-8270;sara.rocha67@exemplo.com;Av. Santos Dumont, 686;inadimplente
+Pedro Silva Ferreira;14978797490;25/02/1980;(85) 94231-3330;pedro.silva.ferreira67@exemplo.com;Rua Solon Pinheiro, 725;ativo
+Diego Mendes;61566878018;28/07/2003;(85) 98622-2318;;Av. Santos Dumont, 441;ativo
+Heitor Gomes;44585365399;21/09/2001;(85) 98144-9572;;Av. Santos Dumont, 359;inadimplente
+Rafael Ferreira;56879389394;07/07/1990;(85) 94918-7216;;Av. Washington Soares, 1943;ativo
+Bruno Dias;88313697021;10/04/1992;(85) 92274-3810;bruno.dias4@exemplo.com;Rua 24 de Maio, 1422;inativo
+Bruno Santos Santos;21583559976;24/01/1982;(85) 96954-4265;;;inadimplente
+Eduardo Souza Almeida;14775873608;02/11/1982;(85) 95708-8817;eduardo.souza.almeida13@exemplo.com;Av. Santos Dumont, 1216;ativo
+Bruno Martins Carvalho;60508179654;11/10/1996;(85) 98800-5712;bruno.martins.carvalho4@exemplo.com;Rua das Flores, 1797;ativo
+Lucas Santos;87699778929;27/05/1985;(85) 98144-1021;lucas.santos37@exemplo.com;Rua das Flores, 27;ativo
+Lara Mendes;46572248973;19/03/1989;(85) 94517-4793;lara.mendes15@exemplo.com;;ativo
+Renata Souza;;13/07/2003;(85) 92411-7916;;Av. Santos Dumont, 1251;ativo
+Nicolas Pereira Ferreira;74183648059;05/09/1999;(85) 91555-6709;nicolas.pereira.ferreira67@exemplo.com;Av. Washington Soares, 2278;ativo
+Ivan Ribeiro;53491083843;15/11/2002;(85) 94898-9318;ivan.ribeiro39@exemplo.com;Rua 24 de Maio, 648;inativo
+Vinicius Freitas Ferreira;45172661478;24/02/1985;(85) 92665-4201;vinicius.freitas.ferreira19@exemplo.com;Rua Major Facundo, 1791;ativo
+Gabriela Ribeiro Rocha;16287472890;01/07/2005;(85) 98152-4644;gabriela.ribeiro.rocha81@exemplo.com;Rua das Flores, 590;ativo
+Ana Ferreira;89774628213;24/11/1993;(85) 94744-4745;ana.ferreira83@exemplo.com;Rua Solon Pinheiro, 1292;ativo
+Gustavo Ferreira;34179011059;09/07/1995;(85) 98457-1322;gustavo.ferreira53@exemplo.com;Rua 24 de Maio, 1353;ativo
+Mariana Souza Cardoso;32410630351;23/04/1996;(85) 96705-2656;;Av. Santos Dumont, 1958;ativo
+Daniela Freitas Nunes;34414141485;13/09/2004;(85) 93005-6824;daniela.freitas.nunes33@exemplo.com;Rua Solon Pinheiro, 261;ativo
+Gustavo Martins;40534032657;10/12/1992;(85) 99635-4586;;;ativo
+Elisa Almeida Cardoso;43160174377;27/03/1991;(85) 97771-8669;;Rua 24 de Maio, 1932;ativo
+Sara Rocha;70056059832;22/03/1995;(85) 91044-5607;sara.rocha84@exemplo.com;Av. Washington Soares, 1996;ativo
+Daniela Costa;65209422852;02/02/2006;(85) 96319-3300;daniela.costa45@exemplo.com;Rua das Flores, 57;ativo
+Tiago Ribeiro;29664452419;28/04/1985;(85) 98404-6676;;Rua Solon Pinheiro, 2199;ativo
+Vinicius Oliveira;86853769098;26/11/2006;(85) 95866-4233;vinicius.oliveira28@exemplo.com;Av. Washington Soares, 489;ativo
+Otavio Costa Cardoso;74675569487;15/03/2002;(85) 99050-5039;otavio.costa.cardoso70@exemplo.com;Rua das Flores, 666;ativo
+Samuel Mendes;;12/07/1993;(85) 92235-3957;samuel.mendes82@exemplo.com;Rua das Flores, 197;ativo
+Beatriz Souza;;02/04/2002;(85) 97809-3079;beatriz.souza85@exemplo.com;Av. Washington Soares, 2162;ativo
+Tiago Dias Ribeiro;16674497783;27/05/1989;(85) 96819-9089;tiago.dias.ribeiro65@exemplo.com;;inadimplente
+Nina Mendes;37190992429;11/12/1989;(85) 93090-2434;;Rua Solon Pinheiro, 2243;ativo
+Gabriela Silva Mendes;17121121062;26/09/1997;(85) 97161-3409;gabriela.silva.mendes90@exemplo.com;Av. Bezerra de Menezes, 880;ativo
+Lara Souza;18028178010;14/02/2000;(85) 91219-7043;;Rua Major Facundo, 2312;ativo
+Lara Dias Silva;89159146629;21/10/1981;(85) 99155-9554;lara.dias.silva16@exemplo.com;Rua Solon Pinheiro, 2366;ativo
+Elisa Silva;89860032316;22/03/1995;(85) 97757-9991;elisa.silva83@exemplo.com;Rua 24 de Maio, 73;ativo
+Heitor Oliveira Souza;74978424872;01/05/2003;(85) 94969-8385;;Rua das Flores, 1508;ativo
+Julia Oliveira Cardoso;77470651223;15/11/1988;(85) 91862-1523;julia.oliveira.cardoso2@exemplo.com;;ativo
+Eduardo Carvalho Moreira;;02/06/1991;(85) 98188-8697;eduardo.carvalho.moreira19@exemplo.com;;ativo
+Kaique Dias Nunes;48418147221;26/10/1990;(85) 95790-5585;kaique.dias.nunes84@exemplo.com;Av. Dom Luis, 2491;ativo
+Julia Moreira;68345705802;08/07/1992;(85) 97163-4839;;Rua das Flores, 1326;ativo
+Tatiana Santos Costa;29636196333;09/09/2001;(85) 99191-6682;tatiana.santos.costa70@exemplo.com;Rua Solon Pinheiro, 830;ativo
+Otavio Carvalho;64450143606;15/12/1986;(85) 95173-1153;;Av. Bezerra de Menezes, 2206;ativo
+Otavio Rocha;48212019538;27/09/1990;(85) 98808-9293;otavio.rocha25@exemplo.com;Av. Bezerra de Menezes, 750;ativo
+Samuel Teixeira Freitas;30860444533;08/01/1995;(85) 97128-2738;samuel.teixeira.freitas60@exemplo.com;Rua 24 de Maio, 1303;ativo
+Olivia Moreira Santos;76853203309;19/10/1986;(85) 95286-5584;olivia.moreira.santos58@exemplo.com;Rua 24 de Maio, 1050;ativo
+Lara Rocha Santos;83163952140;12/12/1994;(85) 98976-2051;;Av. Bezerra de Menezes, 378;ativo
+Fabio Freitas Nunes;35124246254;12/04/2003;(85) 94632-3820;fabio.freitas.nunes33@exemplo.com;;ativo
+Bruno Santos Freitas;78656881995;02/02/1984;(85) 96204-1094;;Rua Major Facundo, 2425;ativo
+Gabriela Mendes Ribeiro;24560145783;12/08/1992;(85) 93761-8231;gabriela.mendes.ribeiro19@exemplo.com;;inadimplente
+Mario Santos Ferreira;30397178871;25/08/1983;(85) 97309-1356;mario.santos.ferreira58@exemplo.com;;ativo
+Heitor Martins Ferreira;17456333151;06/12/1994;(85) 93370-8192;;Rua Solon Pinheiro, 1020;ativo
+Tiago Gomes;75544087774;04/06/1994;(85) 98904-2870;tiago.gomes66@exemplo.com;Av. Santos Dumont, 2303;ativo
+Rafael Almeida;23907739476;13/05/1993;(85) 93657-1941;;;ativo
+Ivan Freitas Costa;11902705915;26/09/1989;(85) 94044-6899;ivan.freitas.costa53@exemplo.com;Rua 24 de Maio, 575;ativo
+Otavio Pereira Oliveira;22150337461;20/12/1995;(85) 95487-3872;otavio.pereira.oliveira79@exemplo.com;Av. Santos Dumont, 2397;ativo
+Olivia Dias;18230222816;17/06/1990;(85) 95616-9077;olivia.dias53@exemplo.com;;ativo
+Sara Ferreira Martins;31632336442;23/06/1998;(85) 91076-6835;sara.ferreira.martins58@exemplo.com;;ativo
+Paula Gomes;65268031965;19/01/1989;(85) 92764-9106;paula.gomes4@exemplo.com;Rua 24 de Maio, 94;ativo
+Yasmin Pereira Carvalho;84090153288;27/01/1980;(85) 92580-4196;yasmin.pereira.carvalho77@exemplo.com;Av. Washington Soares, 2151;ativo
+Caio Souza;44553744724;04/08/1995;(85) 99204-5581;caio.souza16@exemplo.com;Rua 24 de Maio, 2228;ativo
+Julia Teixeira Rocha;13547702431;21/07/2002;(85) 97889-9611;julia.teixeira.rocha7@exemplo.com;Av. Dom Luis, 1651;ativo
+Helena Teixeira;56869993849;27/07/1997;(85) 91877-6322;helena.teixeira88@exemplo.com;;ativo
+Ana Martins Pereira;53247160510;14/04/1996;(85) 91341-4694;ana.martins.pereira51@exemplo.com;Av. Washington Soares, 201;ativo
+Carla Santos;47026594822;22/10/1988;(85) 99884-1586;carla.santos33@exemplo.com;Rua das Flores, 1786;ativo
+Heitor Carvalho Pereira;14812000874;20/09/1988;(85) 92384-8641;heitor.carvalho.pereira19@exemplo.com;Rua 24 de Maio, 1212;inadimplente
+Sara Ferreira;86194453207;10/08/1999;(85) 94630-7334;sara.ferreira91@exemplo.com;Rua Major Facundo, 1967;ativo
+Paula Gomes Freitas;63884297207;19/07/1980;(85) 96777-3659;;Av. Dom Luis, 2022;ativo
+Nina Carvalho Silva;;03/10/1991;(85) 98208-2016;nina.carvalho.silva57@exemplo.com;Av. Bezerra de Menezes, 2143;ativo
+Julia Dias Martins;92474077463;20/05/2006;(85) 99483-2557;;Av. Washington Soares, 1110;ativo
+Igor Dias;65853145469;25/09/1998;(85) 92924-9157;igor.dias74@exemplo.com;Rua Major Facundo, 2497;ativo
+Joana Carvalho;58502717126;13/09/1997;(85) 97299-6275;joana.carvalho96@exemplo.com;;ativo
+Lara Cardoso Costa;89180496099;13/10/1987;(85) 92440-6408;lara.cardoso.costa78@exemplo.com;;congelado
+Helena Silva Ribeiro;50790753291;18/05/1997;(85) 98162-9477;;Rua Solon Pinheiro, 1605;ativo
+Caio Nunes;21495382111;17/04/1983;(85) 97709-7134;caio.nunes84@exemplo.com;Rua 24 de Maio, 780;inativo
+Ivan Moreira;55472548362;23/09/2003;(85) 92511-3797;ivan.moreira47@exemplo.com;;ativo
+Heitor Carvalho;82972561826;14/11/1985;(85) 99586-5750;;Av. Santos Dumont, 1698;ativo
+Vinicius Souza Santos;68805571899;01/01/1989;(85) 91064-5988;vinicius.souza.santos13@exemplo.com;Rua das Flores, 815;ativo
+Samuel Ribeiro;86860865170;17/03/1998;(85) 94252-7735;samuel.ribeiro19@exemplo.com;Av. Bezerra de Menezes, 128;ativo
+Olivia Mendes;68467408043;26/01/2000;(85) 91204-6289;olivia.mendes31@exemplo.com;Rua 24 de Maio, 144;ativo
+Tatiana Oliveira Nunes;64219679296;01/01/1987;(85) 97487-1719;tatiana.oliveira.nunes80@exemplo.com;Av. Santos Dumont, 190;ativo
+Lara Gomes Nunes;67138855698;20/05/1995;(85) 92106-4980;lara.gomes.nunes87@exemplo.com;Av. Santos Dumont, 1703;ativo
+Mariana Silva;19635290821;06/03/1991;(85) 97209-4056;mariana.silva38@exemplo.com;Av. Dom Luis, 480;ativo
+Beatriz Rocha;27013347315;14/06/1997;(85) 95013-7346;beatriz.rocha37@exemplo.com;Rua Solon Pinheiro, 153;ativo
+Julia Ferreira;36167652221;09/09/2006;(85) 93093-8263;julia.ferreira31@exemplo.com;Av. Dom Luis, 896;ativo
+Tatiana Almeida Mendes;37938030940;08/08/2001;(85) 93145-5272;tatiana.almeida.mendes57@exemplo.com;Av. Dom Luis, 2199;ativo
+Nina Costa;20793373299;18/05/2003;(85) 97304-1470;nina.costa73@exemplo.com;Rua das Flores, 1607;ativo
+Otavio Gomes Souza;83306848859;12/09/2004;(85) 95865-4159;otavio.gomes.souza40@exemplo.com;Rua Major Facundo, 526;ativo
+Caio Rocha;30886841784;09/03/1980;(85) 97006-6757;;Av. Washington Soares, 1027;inativo
+Gabriela Pereira Ribeiro;95524335384;24/04/2002;(85) 91662-7629;gabriela.pereira.ribeiro21@exemplo.com;Rua Major Facundo, 649;ativo
+Vitoria Pereira;88287181936;16/12/1996;(85) 95173-8125;vitoria.pereira74@exemplo.com;Rua das Flores, 468;ativo
+Tiago Santos;94117465261;23/01/1987;(85) 92821-1608;;Av. Dom Luis, 362;ativo
+Yasmin Ferreira Oliveira;69913127258;15/06/2002;(85) 99242-8418;yasmin.ferreira.oliveira87@exemplo.com;Rua Solon Pinheiro, 2106;ativo
+Mariana Almeida Cardoso;32596671379;18/03/2004;(85) 94866-9911;mariana.almeida.cardoso8@exemplo.com;Av. Dom Luis, 1696;ativo
+Igor Costa;42138287021;23/04/1980;(85) 99444-8291;igor.costa83@exemplo.com;Rua Major Facundo, 556;inadimplente
+Samuel Ferreira Souza;68189334370;25/03/2001;(85) 93536-8555;;Av. Santos Dumont, 478;ativo
+Mariana Almeida Ribeiro;37075059942;04/12/1989;(85) 98340-2851;mariana.almeida.ribeiro57@exemplo.com;Av. Dom Luis, 1195;ativo
+Ana Nunes;77647648811;03/12/2002;(85) 96434-5332;ana.nunes63@exemplo.com;;ativo
+Andre Silva Oliveira;51422841045;21/10/2003;(85) 95119-5030;andre.silva.oliveira96@exemplo.com;Rua Solon Pinheiro, 604;ativo
+Olivia Pereira Carvalho;94792632333;11/07/1985;(85) 96836-6245;olivia.pereira.carvalho18@exemplo.com;Av. Dom Luis, 1048;ativo
+Samuel Rocha;39828262567;16/07/1995;(85) 93580-5908;samuel.rocha81@exemplo.com;Av. Santos Dumont, 680;ativo
+Fernanda Oliveira;73783139549;16/04/1986;(85) 97102-1045;fernanda.oliveira79@exemplo.com;;ativo
+Tiago Oliveira;20044505103;15/01/2001;(85) 93888-3694;tiago.oliveira1@exemplo.com;Av. Dom Luis, 2334;ativo
+Andre Freitas Cardoso;;28/03/1992;(85) 92334-1983;;Rua Major Facundo, 2324;ativo
+Lucas Costa Gomes;12721921365;28/04/1987;(85) 98329-2396;lucas.costa.gomes75@exemplo.com;Rua Solon Pinheiro, 1484;ativo
+Fernanda Ribeiro Pereira;83885550895;24/02/1987;(85) 95153-2555;fernanda.ribeiro.pereira86@exemplo.com;Av. Washington Soares, 939;ativo
+Samuel Souza;91214623798;19/02/1993;(85) 92203-8201;samuel.souza65@exemplo.com;Av. Bezerra de Menezes, 2120;ativo
+Fernanda Cardoso Almeida;76842719508;25/02/1984;(85) 97117-1942;fernanda.cardoso.almeida7@exemplo.com;Rua das Flores, 2444;congelado
+Heitor Costa Oliveira;39515552359;19/02/2003;(85) 96810-3752;heitor.costa.oliveira44@exemplo.com;;ativo
+Rafael Souza Freitas;81885938636;12/12/1995;(85) 91712-6790;rafael.souza.freitas71@exemplo.com;Av. Bezerra de Menezes, 149;inadimplente
+Rafael Martins Nunes;91555981440;15/02/2005;(85) 91343-8996;rafael.martins.nunes34@exemplo.com;Rua Major Facundo, 1569;ativo
+Rafael Cardoso;11907347928;01/06/1984;(85) 98981-9221;rafael.cardoso5@exemplo.com;;ativo
+Vinicius Rocha;35630343447;23/08/1992;(85) 94755-9470;vinicius.rocha43@exemplo.com;Rua Major Facundo, 546;ativo
+Kaique Martins;;15/07/1991;(85) 96150-1098;kaique.martins62@exemplo.com;Rua das Flores, 1028;ativo
+Carla Costa;;13/05/1982;(85) 99192-5293;carla.costa74@exemplo.com;Rua 24 de Maio, 149;inadimplente
+Gabriela Almeida;90028562918;21/02/1991;(85) 95613-4900;;;ativo
+Beatriz Martins;42792975319;12/09/2002;(85) 97651-6479;beatriz.martins44@exemplo.com;Av. Washington Soares, 2073;ativo
+Paula Martins Almeida;63485772716;15/07/1998;(85) 95954-3767;paula.martins.almeida19@exemplo.com;Rua Major Facundo, 1042;ativo
+Beatriz Oliveira;87653146260;06/05/1998;(85) 96791-8665;beatriz.oliveira89@exemplo.com;Av. Bezerra de Menezes, 1994;ativo
+Rafael Cardoso Pereira;47050318242;08/12/1980;(85) 94576-1781;rafael.cardoso.pereira26@exemplo.com;;ativo
+Gabriela Almeida Santos;31316524678;20/01/1982;(85) 92203-6589;;Rua Major Facundo, 2209;ativo
+Andre Silva Gomes;;16/07/1999;(85) 96534-3859;andre.silva.gomes54@exemplo.com;Av. Bezerra de Menezes, 1380;ativo
+Fernanda Ribeiro;13750856063;01/06/1998;(85) 96135-1917;fernanda.ribeiro91@exemplo.com;Av. Dom Luis, 651;ativo
+Julia Freitas;57630620395;27/06/1993;(85) 96637-9825;julia.freitas72@exemplo.com;Av. Dom Luis, 952;ativo
+Lucas Santos;97227576395;25/09/2002;(85) 98424-5559;lucas.santos68@exemplo.com;;ativo
+Lucas Souza;28736789701;21/04/1992;(85) 92473-1457;lucas.souza16@exemplo.com;Av. Santos Dumont, 2284;ativo
+Vinicius Martins;35352579841;28/12/2004;(85) 93655-9658;vinicius.martins91@exemplo.com;Av. Washington Soares, 883;ativo
+Eduardo Nunes Silva;13149867389;03/11/1992;(85) 96745-1982;eduardo.nunes.silva49@exemplo.com;Rua Solon Pinheiro, 927;ativo
+Helena Ferreira Almeida;97727325936;09/05/1995;(85) 94548-3567;helena.ferreira.almeida99@exemplo.com;Rua 24 de Maio, 1239;ativo
+Mariana Ferreira Moreira;37715629474;19/01/2005;(85) 94437-6904;mariana.ferreira.moreira57@exemplo.com;Rua 24 de Maio, 1228;ativo
+Julia Silva Carvalho;79367168595;24/06/1983;(85) 93764-8610;julia.silva.carvalho12@exemplo.com;Rua Solon Pinheiro, 1384;inativo
+Paula Almeida;12961200347;02/03/1996;(85) 94795-8053;paula.almeida94@exemplo.com;Av. Dom Luis, 274;inadimplente
+Mariana Costa;31485876823;08/11/1997;(85) 93423-9937;mariana.costa15@exemplo.com;Av. Washington Soares, 326;ativo
+Otavio Oliveira Pereira;44425052454;09/02/1981;(85) 94218-9335;otavio.oliveira.pereira72@exemplo.com;;ativo
+Carla Nunes;55306794142;23/07/2003;(85) 95400-7541;carla.nunes70@exemplo.com;Rua 24 de Maio, 1595;ativo
+Julia Silva Freitas;19088861154;27/10/2005;(85) 91551-1811;julia.silva.freitas72@exemplo.com;Av. Washington Soares, 2258;ativo
+Samuel Silva Mendes;55140661399;19/09/1992;(85) 94840-7206;samuel.silva.mendes9@exemplo.com;Rua Major Facundo, 1329;ativo
+Otavio Moreira;78036671854;28/12/1991;(85) 99553-8808;otavio.moreira19@exemplo.com;Av. Dom Luis, 2156;ativo
+Daniela Ferreira;72972018269;06/11/2006;(85) 91708-6275;daniela.ferreira55@exemplo.com;Rua 24 de Maio, 1040;ativo
+Olivia Freitas Oliveira;62720782120;10/08/2002;(85) 92831-8361;olivia.freitas.oliveira94@exemplo.com;Rua 24 de Maio, 34;ativo
+Olivia Ferreira;55197599888;26/07/1988;(85) 91291-4290;olivia.ferreira34@exemplo.com;Rua 24 de Maio, 1265;ativo
+Andre Ribeiro Nunes;79111730547;21/08/1982;(85) 94304-3102;andre.ribeiro.nunes38@exemplo.com;Av. Dom Luis, 189;ativo
+Carla Carvalho;97750335404;20/05/1991;(85) 94909-7313;;Av. Santos Dumont, 2386;ativo
+Beatriz Oliveira Nunes;63169131416;17/07/1995;(85) 91419-2766;beatriz.oliveira.nunes60@exemplo.com;;ativo
+Lucas Pereira;63428695842;16/03/1996;(85) 91155-4807;;Rua das Flores, 1214;ativo
+Joana Souza Oliveira;22951357485;16/02/2004;(85) 94532-8442;joana.souza.oliveira88@exemplo.com;Av. Dom Luis, 1987;inadimplente
+Gustavo Teixeira Dias;17803308967;28/11/1984;(85) 96250-6477;gustavo.teixeira.dias1@exemplo.com;Rua Major Facundo, 2139;ativo
+Rafael Carvalho;;10/04/1992;(85) 98145-9840;rafael.carvalho26@exemplo.com;Av. Santos Dumont, 2208;ativo
+Mariana Teixeira Gomes;70989678248;23/09/2001;(85) 91838-6148;mariana.teixeira.gomes9@exemplo.com;Av. Dom Luis, 154;ativo
+Tiago Almeida;94147394976;15/07/2003;(85) 98288-4340;;Rua Solon Pinheiro, 519;ativo
+Elisa Moreira Silva;34913808153;16/04/2001;(85) 95831-4457;elisa.moreira.silva21@exemplo.com;Av. Santos Dumont, 2124;ativo
+Fabio Santos Ribeiro;29003412817;28/01/2002;(85) 93185-1684;fabio.santos.ribeiro58@exemplo.com;Av. Santos Dumont, 2394;ativo
+Julia Carvalho;84407698599;27/04/1984;(85) 94781-7414;;Rua 24 de Maio, 1202;ativo
+Fabio Almeida Pereira;54795901163;22/07/1983;(85) 91635-6764;fabio.almeida.pereira27@exemplo.com;;congelado
+Tiago Mendes Mendes;22511047340;07/08/1988;(85) 95963-9859;;Av. Washington Soares, 1120;ativo
+Otavio Teixeira;87448585056;20/02/1980;(85) 96640-4184;;Rua das Flores, 714;ativo
+Paula Gomes;23653088343;26/05/2005;(85) 92137-8454;paula.gomes71@exemplo.com;Rua 24 de Maio, 2449;ativo
+Carla Freitas;97673207325;23/03/1993;(85) 96781-2249;carla.freitas85@exemplo.com;Av. Dom Luis, 705;ativo
+Ana Mendes Ribeiro;23288685457;08/02/1984;(85) 99128-5431;ana.mendes.ribeiro16@exemplo.com;Av. Santos Dumont, 681;ativo
+Rafael Martins;62757161132;18/04/1984;(85) 94930-9762;rafael.martins13@exemplo.com;Rua das Flores, 2010;ativo
+Nina Ferreira Pereira;65967375433;13/10/1996;(85) 92795-5783;nina.ferreira.pereira16@exemplo.com;Av. Santos Dumont, 968;ativo
+Nicolas Santos;91918139900;11/02/1981;(85) 94520-3862;;Av. Washington Soares, 2434;inadimplente
+Gustavo Dias Ferreira;27897710064;26/06/2004;(85) 93299-4338;gustavo.dias.ferreira29@exemplo.com;Av. Bezerra de Menezes, 21;ativo
+Mariana Freitas;22490178229;25/10/2000;(85) 92026-4261;;Av. Dom Luis, 1694;ativo
+Caio Teixeira Mendes;77626654147;05/05/2006;(85) 95963-1864;;;ativo
+Helena Rocha;82459637667;10/12/1998;(85) 99710-2897;helena.rocha33@exemplo.com;Av. Santos Dumont, 993;ativo
+Paula Mendes;61755226668;22/07/2005;(85) 96613-7209;paula.mendes12@exemplo.com;Av. Dom Luis, 2446;inadimplente
+Vitoria Silva Moreira;77913699437;14/07/1999;(85) 95906-8495;vitoria.silva.moreira70@exemplo.com;Av. Dom Luis, 1623;ativo
+Tiago Gomes Ribeiro;;14/11/1997;(85) 94960-2977;tiago.gomes.ribeiro81@exemplo.com;Rua 24 de Maio, 1606;ativo
+Daniela Pereira Moreira;65664933612;10/08/1990;(85) 99302-4103;;;ativo
+Lara Souza;89261777815;26/11/1988;(85) 96772-2653;;Rua Solon Pinheiro, 563;inadimplente
+Gustavo Oliveira;71551741977;09/05/1991;(85) 96002-7158;;;ativo
+Mariana Martins;14372248073;27/11/1983;(85) 97179-8335;mariana.martins66@exemplo.com;;ativo
+Carla Gomes Silva;48188336115;05/04/1998;(85) 99322-1764;;Rua Major Facundo, 1000;ativo
+Gustavo Cardoso;21376504141;26/11/2000;(85) 97233-9077;;Rua Major Facundo, 1337;ativo
+Diego Cardoso Costa;;26/01/1985;(85) 96046-9528;diego.cardoso.costa40@exemplo.com;;ativo
+Daniela Pereira Mendes;;11/08/1992;(85) 92776-5263;daniela.pereira.mendes41@exemplo.com;Av. Washington Soares, 1103;ativo
+Yasmin Nunes;97652791751;06/06/1981;(85) 93491-5569;;Rua Solon Pinheiro, 323;ativo
+Fernanda Freitas;99556136243;04/05/1994;(85) 91192-1677;fernanda.freitas90@exemplo.com;Av. Dom Luis, 2476;congelado
+Paula Oliveira;;27/12/1983;(85) 96029-3718;paula.oliveira93@exemplo.com;Av. Bezerra de Menezes, 1664;ativo
+Beatriz Rocha Gomes;30923477717;18/12/1996;(85) 97777-5730;beatriz.rocha.gomes44@exemplo.com;Rua Solon Pinheiro, 283;ativo
+Paula Teixeira Almeida;30780781479;05/04/2001;(85) 94911-9201;paula.teixeira.almeida37@exemplo.com;;ativo
+Eduardo Carvalho Rocha;94195759271;27/09/1988;(85) 94491-4667;eduardo.carvalho.rocha47@exemplo.com;Av. Bezerra de Menezes, 1483;ativo
+Heitor Gomes Nunes;70725518991;09/09/1981;(85) 98302-1528;heitor.gomes.nunes60@exemplo.com;Av. Santos Dumont, 1214;ativo
+Beatriz Freitas;;26/04/1989;(85) 99799-1499;beatriz.freitas23@exemplo.com;Rua Major Facundo, 1746;ativo
+Sara Oliveira;;17/10/1993;(85) 94707-1896;;;ativo
+Elisa Mendes;71982085094;22/12/1999;(85) 98449-4125;elisa.mendes25@exemplo.com;Rua 24 de Maio, 1167;ativo
+Olivia Silva Almeida;38961248297;25/05/1986;(85) 95853-1375;;Rua das Flores, 266;ativo
+Pedro Ribeiro;34170254579;19/11/1990;(85) 96809-6009;pedro.ribeiro95@exemplo.com;Av. Dom Luis, 1734;inadimplente
+Joana Souza Costa;78222387536;16/02/1990;(85) 96218-8802;;;ativo
+Rafael Freitas Martins;39673374591;23/05/2006;(85) 99503-8155;;Rua 24 de Maio, 1798;ativo
+Nina Teixeira;10118554972;27/02/1994;(85) 91708-4341;;Av. Bezerra de Menezes, 1334;ativo
+Joana Mendes;39652694915;01/04/1986;(85) 96809-7268;;Rua 24 de Maio, 828;ativo
+Ivan Oliveira;;28/08/1985;(85) 97557-4928;;Av. Washington Soares, 2491;ativo
+Vinicius Rocha Ferreira;43883886611;01/07/1998;(85) 94672-1627;vinicius.rocha.ferreira26@exemplo.com;;ativo
+Paula Ferreira;98288146065;19/07/1988;(85) 91677-3513;paula.ferreira62@exemplo.com;Av. Bezerra de Menezes, 405;ativo
+Kaique Moreira;79173865579;26/07/1980;(85) 92181-1486;kaique.moreira11@exemplo.com;Av. Bezerra de Menezes, 232;ativo
+Joana Rocha;10895645462;06/09/2005;(85) 98503-4420;joana.rocha84@exemplo.com;Rua Solon Pinheiro, 462;ativo
+Olivia Martins;27109691940;03/06/1988;(85) 95959-6066;;Av. Dom Luis, 796;ativo
+Heitor Moreira Rocha;89933724642;21/04/2004;(85) 92307-1353;;Rua das Flores, 563;ativo
+Diego Pereira;71389540622;09/12/1984;(85) 95139-5923;;Rua Solon Pinheiro, 397;ativo
+Lucas Moreira;56182472231;09/04/1980;(85) 97757-9811;lucas.moreira30@exemplo.com;Av. Dom Luis, 1356;ativo
+Paula Gomes;33759830082;04/01/2006;(85) 96139-7963;paula.gomes47@exemplo.com;Av. Bezerra de Menezes, 1886;ativo
+Pedro Ferreira;82644140719;23/11/1982;(85) 94479-4572;pedro.ferreira2@exemplo.com;Rua Solon Pinheiro, 494;inativo
+Ivan Moreira;51858861310;25/07/1987;(85) 96599-5212;;Av. Santos Dumont, 1072;ativo
+Tatiana Costa;21157717100;23/07/1989;(85) 92276-2047;;Av. Bezerra de Menezes, 1490;ativo
+Mariana Freitas;73434240314;06/02/1988;(85) 95967-7468;mariana.freitas89@exemplo.com;Av. Bezerra de Menezes, 1896;ativo
+Bruno Rocha;23856663360;28/04/2005;(85) 96746-6497;bruno.rocha2@exemplo.com;;ativo
+Tatiana Carvalho;15070671303;05/08/1983;(85) 91937-7275;tatiana.carvalho12@exemplo.com;Av. Santos Dumont, 264;ativo
+Igor Martins Pereira;57838891340;26/12/1988;(85) 97069-7000;igor.martins.pereira85@exemplo.com;Av. Santos Dumont, 689;ativo
+Bruno Ferreira;43872784387;25/07/1991;(85) 94946-8729;bruno.ferreira1@exemplo.com;Rua Solon Pinheiro, 1522;ativo
+Ivan Mendes Nunes;20703732238;13/02/1995;(85) 98856-3847;;Rua das Flores, 494;ativo
+Ivan Mendes Gomes;16677763126;03/09/1987;(85) 98929-4536;ivan.mendes.gomes49@exemplo.com;Rua Solon Pinheiro, 2159;ativo
+Nicolas Gomes Oliveira;46409939913;15/08/2005;(85) 93158-2219;;Av. Bezerra de Menezes, 851;ativo
+Elisa Souza;76464512222;09/03/1996;(85) 91178-9432;;Rua das Flores, 2210;ativo
+Vinicius Costa;;26/06/2003;(85) 91684-7024;vinicius.costa84@exemplo.com;Av. Santos Dumont, 74;ativo
+Fabio Nunes Santos;71354343989;05/04/1989;(85) 96144-4266;;Rua 24 de Maio, 61;ativo
+Elisa Mendes Mendes;92516074961;07/04/2006;(85) 98707-4308;elisa.mendes.mendes59@exemplo.com;Av. Dom Luis, 140;ativo
+Bruno Teixeira Pereira;13594707190;05/10/2005;(85) 95224-8440;bruno.teixeira.pereira71@exemplo.com;Rua 24 de Maio, 1079;ativo
+Gustavo Costa;83007902229;05/10/1990;(85) 91932-3748;gustavo.costa22@exemplo.com;Av. Washington Soares, 1684;ativo
+Otavio Costa;24636175848;02/07/2006;(85) 92705-1286;;Rua 24 de Maio, 576;ativo
+Vitoria Freitas;41981508260;16/11/1996;(85) 97054-9550;;Av. Bezerra de Menezes, 2435;inadimplente
+Lara Ribeiro;59014343874;17/05/2001;(85) 92202-1935;lara.ribeiro61@exemplo.com;Av. Dom Luis, 49;ativo
+Lara Nunes;20439518866;07/09/1993;(85) 97570-3194;;Av. Dom Luis, 1566;ativo
+Igor Ferreira;48134650192;04/01/1996;(85) 93228-7654;igor.ferreira83@exemplo.com;Av. Washington Soares, 1370;ativo
+Helena Gomes Mendes;;22/11/2004;(85) 93636-7455;helena.gomes.mendes81@exemplo.com;Av. Santos Dumont, 1028;ativo
+Mario Martins;97191470323;09/03/2006;(85) 92060-8453;;;ativo
+Ana Moreira;86130966267;09/01/1982;(85) 91077-3837;ana.moreira32@exemplo.com;Av. Santos Dumont, 724;ativo
+Paula Silva Oliveira;;07/03/1995;(85) 96494-2201;paula.silva.oliveira41@exemplo.com;Av. Washington Soares, 1068;ativo
+Rafael Pereira Oliveira;16975254600;23/05/1984;(85) 96384-6598;rafael.pereira.oliveira19@exemplo.com;Rua das Flores, 640;ativo
+Tiago Silva Oliveira;77869048383;04/02/1998;(85) 93494-4134;;Av. Washington Soares, 957;ativo
+Lucas Teixeira Silva;38271598867;04/11/1994;(85) 94947-5235;lucas.teixeira.silva67@exemplo.com;Rua das Flores, 136;ativo
+Nicolas Carvalho Nunes;38410005497;06/04/1989;(85) 95272-3150;nicolas.carvalho.nunes29@exemplo.com;Av. Dom Luis, 1278;ativo
+Vitoria Santos;19945004523;10/01/1990;(85) 99417-4872;vitoria.santos81@exemplo.com;;ativo
+Heitor Freitas;60980868029;22/12/1995;(85) 99671-6091;;Av. Bezerra de Menezes, 1595;ativo
+Nicolas Ferreira Mendes;;18/08/2004;(85) 96155-1836;nicolas.ferreira.mendes59@exemplo.com;Rua Major Facundo, 554;ativo
+Renata Costa Moreira;;22/02/2004;(85) 96583-8165;renata.costa.moreira19@exemplo.com;Av. Bezerra de Menezes, 219;ativo
+Igor Freitas Oliveira;32832077207;27/09/1999;(85) 97657-3770;igor.freitas.oliveira50@exemplo.com;Rua Solon Pinheiro, 1394;ativo
+Joana Cardoso Ribeiro;76085450675;08/03/1999;(85) 95730-8622;joana.cardoso.ribeiro26@exemplo.com;Rua 24 de Maio, 803;inadimplente
+Nicolas Gomes;44478529000;17/08/2006;(85) 93433-6263;nicolas.gomes94@exemplo.com;Av. Dom Luis, 778;ativo
+Ana Ferreira;47638629000;20/01/1981;(85) 96358-4734;;;ativo
+Daniela Moreira Rocha;24104496242;08/01/2001;(85) 97726-5003;;Rua das Flores, 712;ativo
+Rafael Freitas;67469543583;27/05/1984;(85) 94928-9832;;Rua das Flores, 1424;inadimplente
+Andre Costa;98229783297;02/09/1994;(85) 96559-8704;;Av. Santos Dumont, 1404;ativo
+Heitor Gomes;40174608291;12/02/1999;(85) 92108-9157;;Av. Washington Soares, 1655;ativo
+Eduardo Carvalho;76901506273;11/06/2003;(85) 96104-6771;eduardo.carvalho14@exemplo.com;Av. Bezerra de Menezes, 1992;ativo
+Otavio Almeida Cardoso;96435604847;19/01/1994;(85) 98083-1387;;Av. Bezerra de Menezes, 762;ativo
+Caio Souza Moreira;;08/06/2003;(85) 98101-3584;caio.souza.moreira91@exemplo.com;Rua Solon Pinheiro, 836;ativo
+Nicolas Pereira Freitas;;20/07/2006;(85) 93688-4003;nicolas.pereira.freitas84@exemplo.com;Av. Bezerra de Menezes, 2341;ativo
+Nina Freitas Freitas;79643349985;15/03/1997;(85) 94496-3354;nina.freitas.freitas57@exemplo.com;;ativo
+Rafael Moreira Dias;79649052505;21/08/1981;(85) 92513-1092;;;ativo
+Pedro Ribeiro Pereira;92601484266;06/04/1998;(85) 92799-8575;;Rua Major Facundo, 1748;inadimplente
+Ana Nunes;22320347178;26/09/2001;(85) 97800-3328;ana.nunes22@exemplo.com;Av. Dom Luis, 1682;ativo
+Mario Ferreira Dias;93135736136;14/05/1989;(85) 93653-4580;mario.ferreira.dias19@exemplo.com;Av. Dom Luis, 519;ativo
+Lucas Nunes;76967350238;16/05/1995;(85) 99495-4243;lucas.nunes66@exemplo.com;Rua 24 de Maio, 964;ativo
+Elisa Rocha Dias;58685911818;23/12/2006;(85) 97421-3495;elisa.rocha.dias74@exemplo.com;Rua das Flores, 1962;ativo
+Fernanda Dias;83686474879;21/11/2003;(85) 91064-3380;fernanda.dias87@exemplo.com;;ativo
+Otavio Gomes;83686193967;18/07/2000;(85) 93988-5680;otavio.gomes4@exemplo.com;Av. Washington Soares, 1815;ativo
+Bruno Martins;97295636506;16/02/1990;(85) 95170-7342;bruno.martins73@exemplo.com;Rua Major Facundo, 78;ativo
+Daniela Cardoso Gomes;33600989730;23/07/1980;(85) 92240-4164;daniela.cardoso.gomes95@exemplo.com;;ativo
+Diego Dias Souza;31246950575;18/09/1982;(85) 93434-8111;;Av. Washington Soares, 1590;ativo
+Lara Moreira Carvalho;18753557283;02/03/1983;(85) 91639-1357;lara.moreira.carvalho89@exemplo.com;Av. Bezerra de Menezes, 1907;ativo
+Vinicius Martins;39934020629;12/02/1993;(85) 96329-7404;vinicius.martins58@exemplo.com;Rua das Flores, 727;ativo
+Caio Santos Moreira;84902421247;26/10/1980;(85) 98398-8192;;Av. Dom Luis, 1631;ativo
+Diego Cardoso;33608398747;23/07/1985;(85) 91075-9197;;Rua das Flores, 1492;ativo
+Samuel Rocha;54705392507;16/10/1999;(85) 93642-6183;;Av. Santos Dumont, 27;inativo
+Andre Cardoso Moreira;;19/09/1995;(85) 95507-2359;andre.cardoso.moreira97@exemplo.com;Rua Solon Pinheiro, 348;ativo
+Tatiana Freitas Silva;87684216600;25/03/1983;(85) 97167-5532;;Rua Solon Pinheiro, 1819;inadimplente
+Fabio Nunes;;16/12/1989;(85) 94514-2065;fabio.nunes36@exemplo.com;Av. Santos Dumont, 2090;congelado
+Helena Teixeira;71321954534;21/06/1992;(85) 98745-2943;helena.teixeira19@exemplo.com;;ativo
+Pedro Costa Rocha;43749442053;09/09/1981;(85) 98287-8830;pedro.costa.rocha11@exemplo.com;;inadimplente
+Joana Moreira Oliveira;51786339712;11/10/1985;(85) 93238-2967;joana.moreira.oliveira65@exemplo.com;Rua 24 de Maio, 680;inadimplente
+Otavio Ribeiro Santos;32424693773;20/05/2004;(85) 92033-7277;otavio.ribeiro.santos57@exemplo.com;Rua Solon Pinheiro, 1933;ativo
+Eduardo Ferreira;32586375298;17/11/1983;(85) 96214-7637;;;inadimplente
+Sara Teixeira Cardoso;91493188273;11/03/1990;(85) 92562-7024;sara.teixeira.cardoso15@exemplo.com;;ativo
+Beatriz Rocha;;25/01/1990;(85) 94351-8508;beatriz.rocha37@exemplo.com;Av. Dom Luis, 2316;ativo
+Daniela Mendes;38492896657;18/11/2001;(85) 93865-6903;daniela.mendes25@exemplo.com;Av. Santos Dumont, 2412;ativo
+Renata Oliveira Freitas;25730667306;25/04/2001;(85) 92808-5697;;;ativo
+Ana Ribeiro Dias;;19/12/1980;(85) 99440-7811;ana.ribeiro.dias91@exemplo.com;Rua 24 de Maio, 63;ativo
+Otavio Souza Souza;88458109286;24/09/1990;(85) 97293-7636;;Rua Solon Pinheiro, 462;ativo
+Nicolas Costa Silva;14095476011;02/07/1999;(85) 99705-7311;nicolas.costa.silva93@exemplo.com;Rua 24 de Maio, 1480;inadimplente
+Pedro Costa Costa;23526423641;19/02/1985;(85) 96067-9237;pedro.costa.costa13@exemplo.com;Rua Solon Pinheiro, 1907;ativo
+Diego Ferreira Ferreira;;27/06/1987;(85) 92516-8822;diego.ferreira.ferreira55@exemplo.com;Rua das Flores, 920;inativo
+Diego Nunes;91765929348;06/04/1982;(85) 95256-2346;;Av. Dom Luis, 332;ativo
+Nicolas Nunes Costa;49393758728;14/06/1983;(85) 99413-8026;;Av. Washington Soares, 511;inativo
+Kaique Santos Santos;15735261270;04/09/2003;(85) 94133-9366;kaique.santos.santos30@exemplo.com;Rua Solon Pinheiro, 1070;ativo
+Joana Silva;64382288033;04/04/1993;(85) 92438-9784;joana.silva47@exemplo.com;Rua Major Facundo, 1362;ativo
+Helena Oliveira Oliveira;83258623486;07/05/2000;(85) 92636-7265;helena.oliveira.oliveira63@exemplo.com;Av. Bezerra de Menezes, 2040;ativo
+Elisa Teixeira;29213593130;05/02/1995;(85) 98165-3081;elisa.teixeira4@exemplo.com;Rua das Flores, 316;ativo
+Diego Ferreira;47465026237;12/03/2002;(85) 97008-7662;;Av. Washington Soares, 1803;ativo
+Pedro Dias;;23/02/1983;(85) 97235-2506;pedro.dias1@exemplo.com;Av. Dom Luis, 354;inadimplente
+Andre Cardoso;72655956211;21/10/1997;(85) 94220-6098;andre.cardoso62@exemplo.com;Rua 24 de Maio, 1540;ativo
+Otavio Moreira Freitas;79272183144;01/07/1993;(85) 94038-1714;otavio.moreira.freitas36@exemplo.com;Av. Washington Soares, 1545;ativo
+Nicolas Cardoso Carvalho;62798346713;27/12/1981;(85) 95207-8906;nicolas.cardoso.carvalho88@exemplo.com;Av. Washington Soares, 1476;ativo
+Fabio Martins;69203513654;21/12/2001;(85) 95191-7003;fabio.martins35@exemplo.com;Av. Dom Luis, 1487;ativo
+Vinicius Freitas;43479992459;11/06/1995;(85) 92778-4047;vinicius.freitas48@exemplo.com;Av. Washington Soares, 187;ativo
+Gustavo Nunes Costa;28528688839;21/03/2002;(85) 93585-6770;gustavo.nunes.costa87@exemplo.com;;ativo
+Diego Dias Costa;80328574760;04/02/1988;(85) 98201-9364;diego.dias.costa77@exemplo.com;;inativo
+Lara Rocha;60404658452;04/06/1990;(85) 93076-1574;lara.rocha25@exemplo.com;Av. Santos Dumont, 1213;ativo
+Paula Ferreira Teixeira;56738069623;04/01/1998;(85) 96330-9454;paula.ferreira.teixeira78@exemplo.com;Av. Washington Soares, 511;ativo
+Gustavo Martins Ferreira;53447903378;13/04/2000;(85) 97920-4990;gustavo.martins.ferreira31@exemplo.com;Rua das Flores, 2138;ativo
+Sara Mendes;72187472337;01/01/2001;(85) 97231-8568;sara.mendes80@exemplo.com;Av. Washington Soares, 2256;congelado
+Gabriela Ribeiro;73341943305;03/05/1994;(85) 94481-1035;gabriela.ribeiro12@exemplo.com;Rua das Flores, 1781;ativo
+Caio Freitas Pereira;79149868033;17/08/1983;(85) 97091-5755;;Rua Solon Pinheiro, 1475;ativo
+Renata Teixeira Oliveira;60322389122;27/02/1991;(85) 99716-6366;renata.teixeira.oliveira87@exemplo.com;;ativo
+Daniela Ferreira Pereira;72412445845;12/07/1988;(85) 94812-3823;;Av. Dom Luis, 248;ativo
+Andre Rocha;85149128322;16/04/1997;(85) 93834-2105;andre.rocha89@exemplo.com;Rua 24 de Maio, 713;ativo
+Tiago Cardoso;77501993384;24/10/1983;(85) 93207-5484;tiago.cardoso87@exemplo.com;Av. Santos Dumont, 1822;ativo
+Igor Martins Cardoso;35640075902;27/01/2000;(85) 92744-2323;igor.martins.cardoso5@exemplo.com;Rua 24 de Maio, 1105;ativo
+Olivia Silva Ferreira;20479838654;27/12/1994;(85) 99728-4910;;Av. Dom Luis, 2481;ativo
+Elisa Oliveira Souza;;23/05/2001;(85) 95566-5926;;;inadimplente
+Ivan Moreira;84221053087;01/01/2003;(85) 95690-4729;ivan.moreira85@exemplo.com;Rua 24 de Maio, 1574;ativo
+Joana Almeida;;09/12/2006;(85) 99363-5059;joana.almeida40@exemplo.com;Av. Santos Dumont, 399;ativo
+Daniela Nunes;76577451905;01/10/2004;(85) 96848-7573;daniela.nunes45@exemplo.com;Rua Solon Pinheiro, 650;ativo
+Lara Mendes;39838047843;21/12/1987;(85) 96788-2545;lara.mendes45@exemplo.com;Av. Washington Soares, 1164;ativo
+Nina Gomes Silva;45659625463;26/03/1997;(85) 93055-3784;nina.gomes.silva13@exemplo.com;Rua Solon Pinheiro, 1923;ativo
+Helena Almeida;66505158459;06/09/1984;(85) 96206-4623;helena.almeida56@exemplo.com;Rua 24 de Maio, 418;ativo
+Mario Pereira Cardoso;70959009028;21/09/1995;(85) 92624-1273;;;ativo
+Samuel Souza;97215332415;24/10/1987;(85) 93817-6681;samuel.souza62@exemplo.com;;inativo
+Vitoria Costa Souza;;07/04/1986;(85) 92377-5188;vitoria.costa.souza12@exemplo.com;Rua 24 de Maio, 1035;ativo
+Otavio Martins Dias;22920387304;11/12/1983;(85) 98409-9033;;;ativo
+Eduardo Dias;63830984145;08/05/1993;(85) 92190-9390;;Av. Washington Soares, 1134;ativo
+Gustavo Almeida;38173733682;15/10/1987;(85) 99333-2939;gustavo.almeida48@exemplo.com;;ativo
+Rafael Mendes;39390823218;16/03/1989;(85) 98111-4351;rafael.mendes51@exemplo.com;Rua Major Facundo, 99;ativo
+Olivia Moreira Oliveira;14845453328;22/02/1989;(85) 91705-5838;olivia.moreira.oliveira70@exemplo.com;Rua 24 de Maio, 483;ativo
+Vitoria Silva;61181433739;23/03/1999;(85) 97470-9213;;;ativo
+Mariana Nunes Dias;44039977626;13/04/1990;(85) 98868-7204;mariana.nunes.dias97@exemplo.com;Av. Bezerra de Menezes, 2411;ativo
+Mario Costa Moreira;58430782641;05/10/1996;(85) 93806-7969;mario.costa.moreira35@exemplo.com;;ativo
+Gustavo Oliveira Nunes;52046702267;19/08/2002;(85) 92033-2676;;Rua Major Facundo, 2083;ativo
+Eduardo Martins Mendes;;01/03/1996;(85) 94644-2335;;Av. Bezerra de Menezes, 570;ativo
+Ivan Ribeiro;18436722555;19/12/1983;(85) 99898-7688;ivan.ribeiro8@exemplo.com;;ativo
+Nina Teixeira;48064382086;22/08/1989;(85) 94058-8161;nina.teixeira59@exemplo.com;Rua Major Facundo, 2264;ativo
+Fabio Souza;;08/06/1983;(85) 96187-9335;;Rua Major Facundo, 1541;ativo
+Nicolas Ribeiro;46357450536;27/10/2005;(85) 94342-3210;;Rua das Flores, 335;ativo
+Daniela Ribeiro;;13/08/1985;(85) 92572-5921;daniela.ribeiro14@exemplo.com;Rua Solon Pinheiro, 186;inadimplente
+Fernanda Rocha;;22/12/1997;(85) 95682-7592;fernanda.rocha52@exemplo.com;Av. Santos Dumont, 1609;congelado
+Beatriz Cardoso Oliveira;;23/09/1985;(85) 96888-5385;;Av. Dom Luis, 1289;ativo
+Lara Cardoso;19321367491;05/10/1996;(85) 94473-8838;lara.cardoso14@exemplo.com;Rua 24 de Maio, 2266;ativo
+Beatriz Carvalho Ribeiro;62424157175;01/07/1987;(85) 97224-8640;beatriz.carvalho.ribeiro81@exemplo.com;Rua das Flores, 394;inativo
+Rafael Ferreira Souza;89111199552;22/09/1982;(85) 95033-8346;rafael.ferreira.souza8@exemplo.com;Rua das Flores, 520;ativo
+Tatiana Mendes;65030799209;05/09/1994;(85) 95355-6664;tatiana.mendes25@exemplo.com;Av. Dom Luis, 2464;ativo
+Tiago Teixeira;59396155822;17/02/1981;(85) 96460-5164;;;ativo

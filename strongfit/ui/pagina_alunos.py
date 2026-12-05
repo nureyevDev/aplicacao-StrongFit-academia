@@ -730,11 +730,16 @@ class PaginaAlunos(QWidget):
             self.tabela.horizontalHeader()
         )
 
+        # Com a base cheia, ResizeToContents faz o cabecalho
+        # remediar o conteudo de TODAS as linhas a cada
+        # setItem() - O(n^2) - e a aba trava ("Nao esta
+        # respondendo"). Interactive mantem o redimensionar
+        # arrastando, mas com larguras fixas definidas aqui.
         cabecalho.setSectionResizeMode(
             0,
             QHeaderView
             .ResizeMode
-            .ResizeToContents,
+            .Interactive,
         )
 
         cabecalho.setSectionResizeMode(
@@ -747,8 +752,14 @@ class PaginaAlunos(QWidget):
                 coluna,
                 QHeaderView
                 .ResizeMode
-                .ResizeToContents,
+                .Interactive,
             )
+
+        self.tabela.setColumnWidth(0, 60)
+        self.tabela.setColumnWidth(2, 130)
+        self.tabela.setColumnWidth(3, 150)
+        self.tabela.setColumnWidth(4, 120)
+        self.tabela.setColumnWidth(5, 130)
 
         self.campo_pesquisa.textChanged.connect(
             self.atualizar_tabela
@@ -1124,35 +1135,44 @@ class PaginaAlunos(QWidget):
             self.filtro_situacao.currentData(),
         )
 
-        self.tabela.setRowCount(
-            len(alunos)
-        )
+        # Sem isto, cada setItem() repinta a tabela: com
+        # 423 linhas a aba trava. Desligar as atualizacoes
+        # durante o preenchimento e religar no fim deixa
+        # o redesenho acontecer uma so vez.
+        self.tabela.setUpdatesEnabled(False)
 
-        for linha, aluno in enumerate(alunos):
-            valores = [
-                aluno["id"],
-                aluno["nome"],
-                aluno["cpf"] or "",
-                aluno["telefone"] or "",
-                aluno["situacao"].title(),
-                aluno["proximo_vencimento"]
-                or "Sem plano",
-            ]
+        try:
+            self.tabela.setRowCount(
+                len(alunos)
+            )
 
-            for coluna, valor in enumerate(
-                valores
-            ):
-                item = QTableWidgetItem(
-                    str(valor)
-                )
+            for linha, aluno in enumerate(alunos):
+                valores = [
+                    aluno["id"],
+                    aluno["nome"],
+                    aluno["cpf"] or "",
+                    aluno["telefone"] or "",
+                    aluno["situacao"].title(),
+                    aluno["proximo_vencimento"]
+                    or "Sem plano",
+                ]
 
-                self.tabela.setItem(
-                    linha,
-                    coluna,
-                    item,
-                )
+                for coluna, valor in enumerate(
+                    valores
+                ):
+                    item = QTableWidgetItem(
+                        str(valor)
+                    )
 
-        self.tabela.clearSelection()
+                    self.tabela.setItem(
+                        linha,
+                        coluna,
+                        item,
+                    )
+
+            self.tabela.clearSelection()
+        finally:
+            self.tabela.setUpdatesEnabled(True)
 
     def carregar_aluno_selecionado(self):
         linha = self.tabela.currentRow()
