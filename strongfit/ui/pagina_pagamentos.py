@@ -169,11 +169,12 @@ class PaginaPagamentos(QWidget):
             .horizontalHeader()
         )
 
+       
         cabecalho.setSectionResizeMode(
             0,
             QHeaderView
             .ResizeMode
-            .ResizeToContents,
+            .Interactive,
         )
 
         cabecalho.setSectionResizeMode(
@@ -186,8 +187,15 @@ class PaginaPagamentos(QWidget):
                 coluna,
                 QHeaderView
                 .ResizeMode
-                .ResizeToContents,
+                .Interactive,
             )
+
+        self.tabela_inadimplentes.setColumnWidth(0, 60)
+        self.tabela_inadimplentes.setColumnWidth(2, 130)
+        self.tabela_inadimplentes.setColumnWidth(3, 150)
+        self.tabela_inadimplentes.setColumnWidth(4, 110)
+        self.tabela_inadimplentes.setColumnWidth(5, 150)
+        self.tabela_inadimplentes.setColumnWidth(6, 120)
 
         self.campo_pesquisa_inadimplentes.textChanged.connect(
             self.atualizar_inadimplentes
@@ -206,48 +214,54 @@ class PaginaPagamentos(QWidget):
             self.campo_pesquisa_inadimplentes.text(),
         )
 
-        self.tabela_inadimplentes.setRowCount(
-            len(linhas)
-        )
 
-        for linha, aluno in enumerate(
-            linhas
-        ):
-            valores = [
-                aluno["aluno_id"],
-                aluno["aluno"],
-                aluno["cpf"] or "",
-                aluno["telefone"] or "",
-                aluno["plano"],
-                self.formatar_data(
-                    aluno["vencimento_mais_antigo"]
-                ),
-                self.formatar_moeda(
-                    aluno["total_pendente"]
-                ),
-            ]
+        self.tabela_inadimplentes.setUpdatesEnabled(False)
 
-            for coluna, valor in enumerate(
-                valores
+        try:
+            self.tabela_inadimplentes.setRowCount(
+                len(linhas)
+            )
+
+            for linha, aluno in enumerate(
+                linhas
             ):
-                item = QTableWidgetItem(
-                    str(valor)
-                )
+                valores = [
+                    aluno["aluno_id"],
+                    aluno["aluno"],
+                    aluno["cpf"] or "",
+                    aluno["telefone"] or "",
+                    aluno["plano"],
+                    self.formatar_data(
+                        aluno["vencimento_mais_antigo"]
+                    ),
+                    self.formatar_moeda(
+                        aluno["total_pendente"]
+                    ),
+                ]
 
-                if coluna in (
-                    0,
-                    5,
-                    6,
+                for coluna, valor in enumerate(
+                    valores
                 ):
-                    item.setTextAlignment(
-                        Qt.AlignmentFlag.AlignCenter
+                    item = QTableWidgetItem(
+                        str(valor)
                     )
 
-                self.tabela_inadimplentes.setItem(
-                    linha,
-                    coluna,
-                    item,
-                )
+                    if coluna in (
+                        0,
+                        5,
+                        6,
+                    ):
+                        item.setTextAlignment(
+                            Qt.AlignmentFlag.AlignCenter
+                        )
+
+                    self.tabela_inadimplentes.setItem(
+                        linha,
+                        coluna,
+                        item,
+                    )
+        finally:
+            self.tabela_inadimplentes.setUpdatesEnabled(True)
 
     def criar_aba_mensalidades(self):
         aba = QWidget()
@@ -475,11 +489,15 @@ class PaginaPagamentos(QWidget):
             .horizontalHeader()
         )
 
+        # ResizeToContents faz o cabecalho remediar todas as
+        # linhas a cada setItem(): com a base cheia a aba
+        # trava ao alternar. Interactive mantem o
+        # redimensionar manual, com larguras iniciais fixas.
         cabecalho.setSectionResizeMode(
             0,
             QHeaderView
             .ResizeMode
-            .ResizeToContents,
+            .Interactive,
         )
         cabecalho.setSectionResizeMode(
             1,
@@ -491,8 +509,16 @@ class PaginaPagamentos(QWidget):
                 coluna,
                 QHeaderView
                 .ResizeMode
-                .ResizeToContents,
+                .Interactive,
             )
+
+        self.tabela_mensalidades.setColumnWidth(0, 60)
+        self.tabela_mensalidades.setColumnWidth(2, 110)
+        self.tabela_mensalidades.setColumnWidth(3, 100)
+        self.tabela_mensalidades.setColumnWidth(4, 110)
+        self.tabela_mensalidades.setColumnWidth(5, 110)
+        self.tabela_mensalidades.setColumnWidth(6, 110)
+        self.tabela_mensalidades.setColumnWidth(7, 130)
 
         self.tabela_mensalidades.itemSelectionChanged.connect(
             self.selecionar_mensalidade
@@ -590,7 +616,7 @@ class PaginaPagamentos(QWidget):
             0,
             QHeaderView
             .ResizeMode
-            .ResizeToContents,
+            .Interactive,
         )
         cabecalho.setSectionResizeMode(
             1,
@@ -606,8 +632,15 @@ class PaginaPagamentos(QWidget):
                 coluna,
                 QHeaderView
                 .ResizeMode
-                .ResizeToContents,
+                .Interactive,
             )
+
+        self.tabela_pagamentos.setColumnWidth(0, 60)
+        self.tabela_pagamentos.setColumnWidth(2, 110)
+        self.tabela_pagamentos.setColumnWidth(3, 100)
+        self.tabela_pagamentos.setColumnWidth(4, 140)
+        self.tabela_pagamentos.setColumnWidth(5, 110)
+        self.tabela_pagamentos.setColumnWidth(6, 110)
 
         self.campo_pesquisa_historico.textChanged.connect(
             self.atualizar_historico
@@ -655,61 +688,66 @@ class PaginaPagamentos(QWidget):
             self.filtro_situacao.currentData(),
         )
 
-        self.tabela_mensalidades.setRowCount(
-            len(linhas)
-        )
+        self.tabela_mensalidades.setUpdatesEnabled(False)
 
-        for linha, mensalidade in enumerate(
-            linhas
-        ):
-            valores = [
-                mensalidade["id"],
-                mensalidade["aluno"],
-                mensalidade["plano"],
-                mensalidade["competencia"],
-                self.formatar_data(
-                    mensalidade["data_vencimento"]
-                ),
-                self.formatar_moeda(
-                    mensalidade["valor"]
-                ),
-                mensalidade["situacao"].title(),
-                (
-                    self.formatar_data_hora(
-                        mensalidade["data_pagamento"]
-                    )
-                    if mensalidade["data_pagamento"]
-                    else ""
-                ),
-            ]
+        try:
+            self.tabela_mensalidades.setRowCount(
+                len(linhas)
+            )
 
-            for coluna, valor in enumerate(
-                valores
+            for linha, mensalidade in enumerate(
+                linhas
             ):
-                item = QTableWidgetItem(
-                    str(valor)
-                )
+                valores = [
+                    mensalidade["id"],
+                    mensalidade["aluno"],
+                    mensalidade["plano"],
+                    mensalidade["competencia"],
+                    self.formatar_data(
+                        mensalidade["data_vencimento"]
+                    ),
+                    self.formatar_moeda(
+                        mensalidade["valor"]
+                    ),
+                    mensalidade["situacao"].title(),
+                    (
+                        self.formatar_data_hora(
+                            mensalidade["data_pagamento"]
+                        )
+                        if mensalidade["data_pagamento"]
+                        else ""
+                    ),
+                ]
 
-                if coluna in (
-                    0,
-                    3,
-                    4,
-                    5,
-                    6,
-                    7,
+                for coluna, valor in enumerate(
+                    valores
                 ):
-                    item.setTextAlignment(
-                        Qt.AlignmentFlag.AlignCenter
+                    item = QTableWidgetItem(
+                        str(valor)
                     )
 
-                self.tabela_mensalidades.setItem(
-                    linha,
-                    coluna,
-                    item,
-                )
+                    if coluna in (
+                        0,
+                        3,
+                        4,
+                        5,
+                        6,
+                        7,
+                    ):
+                        item.setTextAlignment(
+                            Qt.AlignmentFlag.AlignCenter
+                        )
 
-        self.tabela_mensalidades.clearSelection()
-        self.limpar_selecao()
+                    self.tabela_mensalidades.setItem(
+                        linha,
+                        coluna,
+                        item,
+                    )
+
+            self.tabela_mensalidades.clearSelection()
+            self.limpar_selecao()
+        finally:
+            self.tabela_mensalidades.setUpdatesEnabled(True)
 
     def atualizar_historico(self):
         linhas = repo.listar_pagamentos(
@@ -717,42 +755,47 @@ class PaginaPagamentos(QWidget):
             self.campo_pesquisa_historico.text(),
         )
 
-        self.tabela_pagamentos.setRowCount(
-            len(linhas)
-        )
+        self.tabela_pagamentos.setUpdatesEnabled(False)
 
-        for linha, pagamento in enumerate(
-            linhas
-        ):
-            valores = [
-                pagamento["id"],
-                pagamento["aluno"],
-                pagamento["plano"],
-                pagamento["competencia"],
-                self.formatar_data_hora(
-                    pagamento["data_pagamento"]
-                ),
-                self.formatar_moeda(
-                    pagamento["valor"]
-                ),
-                pagamento[
-                    "forma_pagamento"
-                ].title(),
-                pagamento["observacao"] or "",
-            ]
+        try:
+            self.tabela_pagamentos.setRowCount(
+                len(linhas)
+            )
 
-            for coluna, valor in enumerate(
-                valores
+            for linha, pagamento in enumerate(
+                linhas
             ):
-                self.tabela_pagamentos.setItem(
-                    linha,
-                    coluna,
-                    QTableWidgetItem(
-                        str(valor)
+                valores = [
+                    pagamento["id"],
+                    pagamento["aluno"],
+                    pagamento["plano"],
+                    pagamento["competencia"],
+                    self.formatar_data_hora(
+                        pagamento["data_pagamento"]
                     ),
-                )
+                    self.formatar_moeda(
+                        pagamento["valor"]
+                    ),
+                    pagamento[
+                        "forma_pagamento"
+                    ].title(),
+                    pagamento["observacao"] or "",
+                ]
 
-        self.atualizar_botao_recibo()
+                for coluna, valor in enumerate(
+                    valores
+                ):
+                    self.tabela_pagamentos.setItem(
+                        linha,
+                        coluna,
+                        QTableWidgetItem(
+                            str(valor)
+                        ),
+                    )
+
+            self.atualizar_botao_recibo()
+        finally:
+            self.tabela_pagamentos.setUpdatesEnabled(True)
 
     def selecionar_mensalidade(self):
         linha = (

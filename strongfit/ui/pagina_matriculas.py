@@ -288,11 +288,15 @@ class PaginaMatriculas(QWidget):
             self.tabela.horizontalHeader()
         )
 
+        # ResizeToContents faz o cabecalho remediar todas as
+        # linhas a cada setItem(): com a base cheia a aba
+        # trava ao alternar. Interactive mantem o
+        # redimensionar manual, com larguras iniciais fixas.
         cabecalho.setSectionResizeMode(
             0,
             QHeaderView
             .ResizeMode
-            .ResizeToContents,
+            .Interactive,
         )
         cabecalho.setSectionResizeMode(
             1,
@@ -304,8 +308,16 @@ class PaginaMatriculas(QWidget):
                 coluna,
                 QHeaderView
                 .ResizeMode
-                .ResizeToContents,
+                .Interactive,
             )
+
+        self.tabela.setColumnWidth(0, 60)
+        self.tabela.setColumnWidth(2, 130)
+        self.tabela.setColumnWidth(3, 110)
+        self.tabela.setColumnWidth(4, 110)
+        self.tabela.setColumnWidth(5, 110)
+        self.tabela.setColumnWidth(6, 110)
+        self.tabela.setColumnWidth(7, 110)
 
         self.botao_encerrar = QPushButton(
             "Encerrar matrícula selecionada"
@@ -508,56 +520,62 @@ class PaginaMatriculas(QWidget):
             self.filtro_situacao.currentData(),
         )
 
-        self.tabela.setRowCount(
-            len(matriculas)
-        )
+       
+        self.tabela.setUpdatesEnabled(False)
 
-        for linha, matricula in enumerate(
-            matriculas
-        ):
-            valores = [
-                matricula["id"],
-                matricula["aluno"],
-                matricula["cpf"] or "",
-                matricula["plano"],
-                self.formatar_data(
-                    matricula["data_inicio"]
-                ),
-                self.formatar_data(
-                    matricula["data_vencimento"]
-                ),
-                self.formatar_moeda(
-                    matricula["valor_contratado"]
-                ),
-                matricula["situacao"].title(),
-            ]
+        try:
+            self.tabela.setRowCount(
+                len(matriculas)
+            )
 
-            for coluna, valor in enumerate(
-                valores
+            for linha, matricula in enumerate(
+                matriculas
             ):
-                item = QTableWidgetItem(
-                    str(valor)
-                )
+                valores = [
+                    matricula["id"],
+                    matricula["aluno"],
+                    matricula["cpf"] or "",
+                    matricula["plano"],
+                    self.formatar_data(
+                        matricula["data_inicio"]
+                    ),
+                    self.formatar_data(
+                        matricula["data_vencimento"]
+                    ),
+                    self.formatar_moeda(
+                        matricula["valor_contratado"]
+                    ),
+                    matricula["situacao"].title(),
+                ]
 
-                if coluna in (
-                    0,
-                    4,
-                    5,
-                    6,
-                    7,
+                for coluna, valor in enumerate(
+                    valores
                 ):
-                    item.setTextAlignment(
-                        Qt.AlignmentFlag.AlignCenter
+                    item = QTableWidgetItem(
+                        str(valor)
                     )
 
-                self.tabela.setItem(
-                    linha,
-                    coluna,
-                    item,
-                )
+                    if coluna in (
+                        0,
+                        4,
+                        5,
+                        6,
+                        7,
+                    ):
+                        item.setTextAlignment(
+                            Qt.AlignmentFlag.AlignCenter
+                        )
 
-        self.tabela.clearSelection()
-        self.matricula_selecionada_id = None
+                    self.tabela.setItem(
+                        linha,
+                        coluna,
+                        item,
+                    )
+
+            self.tabela.clearSelection()
+            self.matricula_selecionada_id = None
+        finally:
+            self.tabela.setUpdatesEnabled(True)
 
     def selecionar_matricula(self):
         linha = self.tabela.currentRow()

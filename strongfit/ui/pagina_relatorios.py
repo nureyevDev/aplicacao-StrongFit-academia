@@ -281,6 +281,14 @@ class PaginaRelatorios(QWidget):
             1,
             QHeaderView.ResizeMode.Stretch,
         )
+        self.tabela_ativos.setColumnWidth(0, 60)
+        self.tabela_ativos.setColumnWidth(2, 130)
+        self.tabela_ativos.setColumnWidth(3, 150)
+        self.tabela_ativos.setColumnWidth(4, 200)
+        self.tabela_ativos.setColumnWidth(5, 110)
+        self.tabela_ativos.setColumnWidth(6, 110)
+        self.tabela_ativos.setColumnWidth(7, 110)
+
 
         layout.addLayout(topo)
         layout.addWidget(
@@ -349,6 +357,14 @@ class PaginaRelatorios(QWidget):
             1,
             QHeaderView.ResizeMode.Stretch,
         )
+        self.tabela_inadimplentes.setColumnWidth(0, 60)
+        self.tabela_inadimplentes.setColumnWidth(2, 130)
+        self.tabela_inadimplentes.setColumnWidth(3, 150)
+        self.tabela_inadimplentes.setColumnWidth(4, 110)
+        self.tabela_inadimplentes.setColumnWidth(5, 90)
+        self.tabela_inadimplentes.setColumnWidth(6, 170)
+        self.tabela_inadimplentes.setColumnWidth(7, 120)
+
 
         layout.addLayout(topo)
         layout.addWidget(
@@ -434,6 +450,14 @@ class PaginaRelatorios(QWidget):
             1,
             QHeaderView.ResizeMode.Stretch,
         )
+        self.tabela_matriculas.setColumnWidth(0, 60)
+        self.tabela_matriculas.setColumnWidth(2, 130)
+        self.tabela_matriculas.setColumnWidth(3, 110)
+        self.tabela_matriculas.setColumnWidth(4, 110)
+        self.tabela_matriculas.setColumnWidth(5, 110)
+        self.tabela_matriculas.setColumnWidth(6, 110)
+        self.tabela_matriculas.setColumnWidth(7, 110)
+
 
         layout.addLayout(topo)
         layout.addWidget(
@@ -488,6 +512,11 @@ class PaginaRelatorios(QWidget):
             1,
             QHeaderView.ResizeMode.Stretch,
         )
+        self.tabela_planos.setColumnWidth(0, 60)
+        self.tabela_planos.setColumnWidth(2, 120)
+        self.tabela_planos.setColumnWidth(3, 150)
+        self.tabela_planos.setColumnWidth(4, 140)
+
 
         layout.addLayout(topo)
         layout.addWidget(
@@ -593,10 +622,19 @@ class PaginaRelatorios(QWidget):
             2,
             QHeaderView.ResizeMode.Stretch,
         )
+
         self.tabela_financeiro.horizontalHeader().setSectionResizeMode(
             8,
             QHeaderView.ResizeMode.Stretch,
         )
+        self.tabela_financeiro.setColumnWidth(0, 60)
+        self.tabela_financeiro.setColumnWidth(1, 150)
+        self.tabela_financeiro.setColumnWidth(3, 130)
+        self.tabela_financeiro.setColumnWidth(4, 110)
+        self.tabela_financeiro.setColumnWidth(5, 110)
+        self.tabela_financeiro.setColumnWidth(6, 110)
+        self.tabela_financeiro.setColumnWidth(7, 110)
+
 
         layout.addLayout(resumo)
         layout.addLayout(filtros)
@@ -639,6 +677,7 @@ class PaginaRelatorios(QWidget):
 
         cabecalho = tabela.horizontalHeader()
 
+        
         for indice in range(
             len(colunas)
         ):
@@ -646,7 +685,7 @@ class PaginaRelatorios(QWidget):
                 indice,
                 QHeaderView
                 .ResizeMode
-                .ResizeToContents,
+                .Interactive,
             )
 
         return tabela
@@ -1000,25 +1039,30 @@ class PaginaRelatorios(QWidget):
         tabela,
         linhas,
     ):
-        tabela.setRowCount(
-            len(linhas)
-        )
+        tabela.setUpdatesEnabled(False)
 
-        for numero_linha, valores in enumerate(
-            linhas
-        ):
-            for coluna, valor in enumerate(
-                valores
+        try:
+            tabela.setRowCount(
+                len(linhas)
+            )
+
+            for numero_linha, valores in enumerate(
+                linhas
             ):
-                tabela.setItem(
-                    numero_linha,
-                    coluna,
-                    QTableWidgetItem(
-                        str(valor)
-                    ),
-                )
+                for coluna, valor in enumerate(
+                    valores
+                ):
+                    tabela.setItem(
+                        numero_linha,
+                        coluna,
+                        QTableWidgetItem(
+                            str(valor)
+                        ),
+                    )
 
-        tabela.clearSelection()
+            tabela.clearSelection()
+        finally:
+            tabela.setUpdatesEnabled(True)
     
     
     def tabela_atual(self):
